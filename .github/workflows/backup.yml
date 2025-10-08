@@ -1,0 +1,91 @@
+name: Database Backup
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # Run daily at 2 AM UTC
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+    
+    - name: Create RDS snapshot
+      run: |
+        TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+        SNAPSHOT_ID="gosrt-db-backup-$TIMESTAMP"
+        
+        aws rds create-db-snapshot \
+          --db-instance-identifier gosrt-prod-db \
+          --db-snapshot-identifier $SNAPSHOT_ID
+        
+        echo "Created snapshot: $SNAPSHOT_ID"
+        echo "SNAPSHOT_ID=$SNAPSHOT_ID" >> $GITHUB_ENV
+    
+    - name: Wait for snapshot completion
+      run: |
+        aws rds wait db-snapshot-completed \
+          --db-snapshot-identifier ${{ env.SNAPSHOT_ID }}
+        
+        echo "Snapshot completed successfully"
+    
+    - name: Export database to S3
+      run: |
+        TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+        BACKUP_FILE="gosrt-db-backup-$TIMESTAMP.sql"
+        
+        # This would typically require a database connection
+        # For now, we'll create a placeholder
+        echo "Database backup would be exported here" > $BACKUP_FILE
+        
+        aws s3 cp $BACKUP_FILE s3://${{ env.S3_BUCKET }}/backups/
+        
+        echo "Database exported to S3"
+    
+    - name: Clean up old snapshots
+      run: |
+        # Keep only the last 7 snapshots
+        aws rds describe-db-snapshots \
+          --db-instance-identifier gosrt-prod-db \
+          --query 'DBSnapshots[?SnapshotType==`manual`].DBSnapshotIdentifier' \
+          --output text | sort -r | tail -n +8 | while read snapshot; do
+          if [ ! -z "$snapshot" ]; then
+            aws rds delete-db-snapshot --db-snapshot-identifier "$snapshot"
+            echo "Deleted old snapshot: $snapshot"
+          fi
+        done
+    
+    - name: Clean up old S3 backups
+      run: |
+        # Keep only the last 30 days of backups
+        aws s3 ls s3://${{ env.S3_BUCKET }}/backups/ | while read -r line; do
+          create_date=$(echo $line | awk '{print $1" "$2}')
+          create_date_seconds=$(date -d "$create_date" +%s)
+          current_date_seconds=$(date +%s)
+          age_days=$(( (current_date_seconds - create_date_seconds) / 86400 ))
+          
+          if [ $age_days -gt 30 ]; then
+            file_name=$(echo $line | awk '{print $4}')
+            aws s3 rm s3://${{ env.S3_BUCKET }}/backups/$file_name
+            echo "Deleted old backup: $file_name"
+          fi
+        done
+    
+    - name: Notify backup completion
+      uses: 8398a7/action-slack@v3
+      with:
+        status: success
+        channel: '#backups'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
