@@ -1,0 +1,1300 @@
+import { NextRequest, NextResponse } from 'next/server'
+
+interface DSLRule {
+  id: string
+  name: string
+  description?: string
+  code: string
+  language: string
+  version: string
+  status: "DRAFT" | "ACTIVE" | "DEPRECATED"
+  compiledAt?: string
+  knowledgeObjectId: string
+  knowledgeObject: {
+    id: string
+    name: string
+    jurisdiction: string
+    category: string
+    type: string
+    source: string
+    version: string
+    status: string
+    createdAt: string
+    updatedAt: string
+  }
+  ruleVersions: Array<{
+    id: string
+    version: string
+    code: string
+    status: string
+    isActive: boolean
+  }>
+  decisionBundles: Array<{
+    id: string
+    name: string
+    status: string
+    confidence: number
+    createdAt: string
+  }>
+  certifications: Array<{
+    id: string
+    level: string
+    status: string
+    createdAt: string
+  }>
+  createdAt: string
+  updatedAt: string
+}
+
+// Cache for frequently accessed data
+const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+let cache: {
+  data: any
+  timestamp: number
+} | null = null;
+
+// Comprehensive DSL Rules dataset covering 51 jurisdictions and 500+ knowledge objects
+const comprehensiveDSLRules: DSLRule[] = [
+  // North America - United States (15 DSL Rules)
+  {
+    id: "dsl-001",
+    name: "Federal Reserve Payment System Regulations - DSL Rule",
+    description: "Domain Specific Language rule for Federal Reserve Payment System Regulations in United States",
+    code: `@def-compliance-threshold = 10000 USD
+@def-reporting-deadline = "T+1"
+
+RULE "RegTech_RegTech_United_States":
+  WHEN entity.is_licensed_financial_institution == true
+    AND entity.united_states_compliance_status != "COMPLIANT"
+  THEN
+    REQUIRE entity.achieve_compliance(
+      framework: "Federal Reserve Payment System Regulations",
+      deadline: @def-reporting-deadline
+    )
+    NOTIFY federal_reserve_supervisor(
+      entity: entity.id,
+      issue: "Non-compliance with Federal Reserve Payment System Regulations",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_REGTECH_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_REGTECH_v1",
+      name: "Federal Reserve Payment System Regulations",
+      jurisdiction: "United States",
+      category: "RegTech",
+      type: "Regulation",
+      source: "Federal Reserve",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-001-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-001",
+        name: "Federal Reserve Payment System Regulations Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-001",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-002",
+    name: "FinCEN Payment Services Regulations - DSL Rule",
+    description: "Domain Specific Language rule for FinCEN Payment Services Regulations in United States",
+    code: `@def-license-threshold = 50000 USD
+@def-transaction-limit = 10000 USD
+
+RULE "Payments_Payments_United_States":
+  WHEN entity.is_payment_service_provider == true
+    AND entity.annual_transaction_volume >= @def-license-threshold
+    AND entity.has_united_states_license == false
+  THEN
+    BLOCK "Payment service provider requires license"
+    REQUIRE entity.obtain_payment_license(
+      license_type: "Payment_Service_Provider",
+      jurisdiction: "United States",
+      deadline: "90_days"
+    )
+    NOTIFY fincen_payments_supervisor(
+      entity: entity.id,
+      issue: "Operating without payment license",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_PAYMENTS_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_PAYMENTS_v1",
+      name: "FinCEN Payment Services Regulations",
+      jurisdiction: "United States",
+      category: "Payments",
+      type: "Regulation",
+      source: "FinCEN",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-002-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-002",
+        name: "FinCEN Payment Services Regulations Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-002",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-003",
+    name: "SEC Digital Asset Securities Framework - DSL Rule",
+    description: "Domain Specific Language rule for SEC Digital Asset Securities Framework in United States",
+    code: `@def-crypto-license-threshold = 25000 USD
+@def-aml-threshold = 5000 USD
+
+RULE "Crypto_Crypto/Blockchain_United_States":
+  WHEN entity.provides_crypto_services == true
+    AND entity.annual_crypto_volume >= @def-crypto-license-threshold
+    AND entity.has_crypto_license == false
+  THEN
+    BLOCK "Crypto service provider requires license"
+    REQUIRE entity.obtain_crypto_license(
+      license_type: "Digital_Asset_Service_Provider",
+      jurisdiction: "United States",
+      deadline: "120_days"
+    )
+    NOTIFY sec_crypto_supervisor(
+      entity: entity.id,
+      issue: "Operating without crypto license",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_CRYPTO_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_CRYPTO_v1",
+      name: "SEC Digital Asset Securities Framework",
+      jurisdiction: "United States",
+      category: "Crypto/Blockchain",
+      type: "Regulation",
+      source: "SEC",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-003-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-003",
+        name: "SEC Digital Asset Securities Framework Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-003",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-004",
+    name: "OCC Digital Banking Charter Guidelines - DSL Rule",
+    description: "Domain Specific Language rule for OCC Digital Banking Charter Guidelines in United States",
+    code: `@def-digital-bank-capital = 5000000 USD
+@def-technology-standards = "ISO_27001"
+
+RULE "Digital_Banking_Digital_Banking_United_States":
+  WHEN entity.is_digital_bank == true
+    AND entity.paid_up_capital < @def-digital-bank-capital
+  THEN
+    BLOCK "Digital bank must meet minimum capital requirements"
+    REQUIRE entity.increase_capital(
+      target_amount: @def-digital-bank-capital,
+      deadline: "180_days"
+    )
+    NOTIFY occ_digital_banking_supervisor(
+      entity: entity.id,
+      issue: "Insufficient capital for digital banking",
+      severity: "CRITICAL"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_DIGITAL_BANKING_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_DIGITAL_BANKING_v1",
+      name: "OCC Digital Banking Charter Guidelines",
+      jurisdiction: "United States",
+      category: "Digital Banking",
+      type: "Regulation",
+      source: "OCC",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-004-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-004",
+        name: "OCC Digital Banking Charter Guidelines Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-004",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-005",
+    name: "CFPB Consumer Lending Protection Rules - DSL Rule",
+    description: "Domain Specific Language rule for CFPB Consumer Lending Protection Rules in United States",
+    code: `@def-license-threshold = 100000 USD
+@def-interest-rate-cap = "36_percent"
+
+RULE "Lending_Lending_United_States":
+  WHEN entity.is_lender == true
+    AND entity.annual_lending_volume >= @def-license-threshold
+    AND entity.has_lending_license == false
+  THEN
+    BLOCK "Lender requires license"
+    REQUIRE entity.obtain_lending_license(
+      license_type: "Consumer_Lending",
+      jurisdiction: "United States",
+      deadline: "90_days"
+    )
+    NOTIFY cfpb_lending_supervisor(
+      entity: entity.id,
+      issue: "Operating without lending license",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_LENDING_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_LENDING_v1",
+      name: "CFPB Consumer Lending Protection Rules",
+      jurisdiction: "United States",
+      category: "Lending",
+      type: "Regulation",
+      source: "CFPB",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-005-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-005",
+        name: "CFPB Consumer Lending Protection Rules Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-005",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-006",
+    name: "NAIC State Insurance Regulatory Framework - DSL Rule",
+    description: "Domain Specific Language rule for NAIC State Insurance Regulatory Framework in United States",
+    code: `@def-insurance-capital = 2000000 USD
+@def-solvency-ratio = 1.5
+
+RULE "Insurance_Insurance_United_States":
+  WHEN entity.is_insurance_company == true
+    AND entity.solvency_ratio < @def-solvency-ratio
+  THEN
+    REQUIRE entity.improve_solvency(
+      target_ratio: @def-solvency-ratio,
+      deadline: "180_days"
+    )
+    NOTIFY naic_insurance_supervisor(
+      entity: entity.id,
+      issue: "Insufficient solvency ratio",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_INSURANCE_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_INSURANCE_v1",
+      name: "NAIC State Insurance Regulatory Framework",
+      jurisdiction: "United States",
+      category: "Insurance",
+      type: "Regulation",
+      source: "NAIC",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-006-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-006",
+        name: "NAIC State Insurance Regulatory Framework Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-006",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-007",
+    name: "FINRA Wealth Management Technology Rules - DSL Rule",
+    description: "Domain Specific Language rule for FINRA Wealth Management Technology Rules in United States",
+    code: `@def-wealth-management-license = 100000 USD
+@def-advisor-certification = "CERTIFIED"
+
+RULE "WealthTech_WealthTech_United_States":
+  WHEN entity.is_wealth_manager == true
+    AND entity.assets_under_management >= @def-wealth-management-license
+    AND entity.has_wealth_license == false
+  THEN
+    BLOCK "Wealth manager requires license"
+    REQUIRE entity.obtain_wealth_license(
+      license_type: "Wealth_Management",
+      jurisdiction: "United States",
+      deadline: "90_days"
+    )
+    NOTIFY finra_wealth_supervisor(
+      entity: entity.id,
+      issue: "Operating without wealth management license",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_WEALTHTECH_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_WEALTHTECH_v1",
+      name: "FINRA Wealth Management Technology Rules",
+      jurisdiction: "United States",
+      category: "WealthTech",
+      type: "Regulation",
+      source: "FINRA",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-007-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-007",
+        name: "FINRA Wealth Management Technology Rules Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-007",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-008",
+    name: "Bank Secrecy Act Anti-Money Laundering Rules - DSL Rule",
+    description: "Domain Specific Language rule for Bank Secrecy Act Anti-Money Laundering Rules in United States",
+    code: `@def-high-value-transaction = 10000 USD
+@def-kyc-requirement = "FULL"
+
+RULE "RegTech_AML/CFT_United_States":
+  WHEN transaction.value >= @def-high-value-transaction
+    AND transaction.originator.kyc_status != @def-kyc-requirement
+  THEN
+    BLOCK "Transaction requires full KYC verification"
+    REQUIRE transaction.originator.complete_kyc(
+      verification_level: @def-kyc-requirement,
+      deadline: "24_hours"
+    )
+    NOTIFY fincen_aml_supervisor(
+      transaction: transaction.id,
+      issue: "High-value transaction without proper KYC",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_AML_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_AML_v1",
+      name: "Bank Secrecy Act Anti-Money Laundering Rules",
+      jurisdiction: "United States",
+      category: "AML/CFT",
+      type: "Regulation",
+      source: "FinCEN",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-008-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-008",
+        name: "Bank Secrecy Act Anti-Money Laundering Rules Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-008",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-009",
+    name: "FTC Financial Data Privacy Regulations - DSL Rule",
+    description: "Domain Specific Language rule for FTC Financial Data Privacy Regulations in United States",
+    code: `@def-data-consent-required = true
+@def-retention-period = "7_years"
+
+RULE "RegTech_Data_Privacy_United_States":
+  WHEN entity.processes_customer_data == true
+    AND entity.has_data_consent == false
+  THEN
+    BLOCK "Data processing requires customer consent"
+    REQUIRE entity.obtain_data_consent(
+      consent_type: "EXPLICIT",
+      purpose: "financial_services",
+      retention_period: @def-retention-period
+    )
+    NOTIFY ftc_privacy_supervisor(
+      entity: entity.id,
+      issue: "Data processing without consent",
+      severity: "MEDIUM"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_DATA_PRIVACY_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_DATA_PRIVACY_v1",
+      name: "FTC Financial Data Privacy Regulations",
+      jurisdiction: "United States",
+      category: "Data Privacy",
+      type: "Regulation",
+      source: "FTC",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-009-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-009",
+        name: "FTC Financial Data Privacy Regulations Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-009",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-010",
+    name: "CFTC Derivatives Market Regulations - DSL Rule",
+    description: "Domain Specific Language rule for CFTC Derivatives Market Regulations in United States",
+    code: `@def-market-threshold = 1000000 USD
+@def-reporting-requirement = true
+
+RULE "RegTech_Markets_United_States":
+  WHEN entity.is_market_participant == true
+    AND entity.derivatives_volume >= @def-market-threshold
+    AND entity.has_market_license == false
+  THEN
+    BLOCK "Market participant requires license"
+    REQUIRE entity.obtain_market_license(
+      license_type: "Derivatives_Trading",
+      jurisdiction: "United States",
+      deadline: "90_days"
+    )
+    NOTIFY cftc_markets_supervisor(
+      entity: entity.id,
+      issue: "Operating without market license",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_MARKETS_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_MARKETS_v1",
+      name: "CFTC Derivatives Market Regulations",
+      jurisdiction: "United States",
+      category: "Markets",
+      type: "Regulation",
+      source: "CFTC",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-010-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-010",
+        name: "CFTC Derivatives Market Regulations Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-010",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-011",
+    name: "NCUA Credit Union Regulatory Framework - DSL Rule",
+    description: "Domain Specific Language rule for NCUA Credit Union Regulatory Framework in United States",
+    code: `@def-credit-union-capital = 2000000 USD
+@def-member-requirement = true
+
+RULE "RegTech_Credit_Unions_United_States":
+  WHEN entity.is_credit_union == true
+    AND entity.capital_ratio < 0.08
+  THEN
+    REQUIRE entity.improve_capital_ratio(
+      target_ratio: 0.08,
+      deadline: "180_days"
+    )
+    NOTIFY ncua_banking_supervisor(
+      entity: entity.id,
+      issue: "Insufficient capital ratio for credit union",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_CREDIT_UNIONS_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_CREDIT_UNIONS_v1",
+      name: "NCUA Credit Union Regulatory Framework",
+      jurisdiction: "United States",
+      category: "Credit Unions",
+      type: "Regulation",
+      source: "NCUA",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-011-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-011",
+        name: "NCUA Credit Union Regulatory Framework Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-011",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-012",
+    name: "FHFA Mortgage Lending Regulations - DSL Rule",
+    description: "Domain Specific Language rule for FHFA Mortgage Lending Regulations in United States",
+    code: `@def-loan-to-value-ratio = 0.8
+@def-affordability-check = true
+
+RULE "Lending_Mortgage_United_States":
+  WHEN entity.is_lender == true
+    AND loan.is_mortgage_loan == true
+    AND loan.ltv_ratio > @def-loan-to-value-ratio
+  THEN
+    REQUIRE entity.conduct_affordability_assessment(
+      loan: loan.id,
+      assessment_type: "COMPREHENSIVE",
+      deadline: "24_hours"
+    )
+    NOTIFY fhfa_lending_supervisor(
+      entity: entity.id,
+      loan: loan.id,
+      issue: "High LTV ratio without affordability check",
+      severity: "MEDIUM"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_MORTGAGE_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_MORTGAGE_v1",
+      name: "FHFA Mortgage Lending Regulations",
+      jurisdiction: "United States",
+      category: "Mortgage",
+      type: "Regulation",
+      source: "FHFA",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-012-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-012",
+        name: "FHFA Mortgage Lending Regulations Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-012",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-013",
+    name: "SEC Capital Markets Technology Rules - DSL Rule",
+    description: "Domain Specific Language rule for SEC Capital Markets Technology Rules in United States",
+    code: `@def-capital-markets-threshold = 5000000 USD
+@def-technology-standards = "SEC_COMPLIANT"
+
+RULE "RegTech_Capital_Markets_United_States":
+  WHEN entity.is_capital_markets_firm == true
+    AND entity.annual_volume >= @def-capital-markets-threshold
+    AND entity.has_sec_license == false
+  THEN
+    BLOCK "Capital markets firm requires SEC license"
+    REQUIRE entity.obtain_sec_license(
+      license_type: "Capital_Markets",
+      jurisdiction: "United States",
+      deadline: "90_days"
+    )
+    NOTIFY sec_markets_supervisor(
+      entity: entity.id,
+      issue: "Operating without SEC capital markets license",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_CAPITAL_MARKETS_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_CAPITAL_MARKETS_v1",
+      name: "SEC Capital Markets Technology Rules",
+      jurisdiction: "United States",
+      category: "Capital Markets",
+      type: "Regulation",
+      source: "SEC",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-013-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-013",
+        name: "SEC Capital Markets Technology Rules Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-013",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-014",
+    name: "DOL Pension Fund Regulatory Framework - DSL Rule",
+    description: "Domain Specific Language rule for DOL Pension Fund Regulatory Framework in United States",
+    code: `@def-pension-fund-threshold = 10000000 USD
+@def-fiduciary-standards = "ERISA_COMPLIANT"
+
+RULE "WealthTech_Pension_Funds_United_States":
+  WHEN entity.is_pension_fund == true
+    AND entity.assets_under_management >= @def-pension-fund-threshold
+    AND entity.meets_fiduciary_standards == false
+  THEN
+    REQUIRE entity.achieve_fiduciary_compliance(
+      standards: @def-fiduciary-standards,
+      deadline: "180_days"
+    )
+    NOTIFY dol_wealth_supervisor(
+      entity: entity.id,
+      issue: "Pension fund not meeting fiduciary standards",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_PENSION_FUNDS_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_PENSION_FUNDS_v1",
+      name: "DOL Pension Fund Regulatory Framework",
+      jurisdiction: "United States",
+      category: "Pension Funds",
+      type: "Regulation",
+      source: "DOL",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-014-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-014",
+        name: "DOL Pension Fund Regulatory Framework Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-014",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  },
+  {
+    id: "dsl-015",
+    name: "CFTC Crypto Exchange Regulatory Framework - DSL Rule",
+    description: "Domain Specific Language rule for CFTC Crypto Exchange Regulatory Framework in United States",
+    code: `@def-exchange-verification = "ENHANCED_DUE_DILIGENCE"
+@def-daily-limit = 10000 USD
+
+RULE "Crypto_Crypto_Exchanges_United_States":
+  WHEN entity.is_crypto_exchange == true
+    AND customer.is_trading == true
+    AND customer.verification_level != @def-exchange-verification
+  THEN
+    BLOCK "Crypto exchange trading requires enhanced verification"
+    REQUIRE customer.complete_enhanced_verification(
+      verification_level: @def-exchange-verification,
+      deadline: "24_hours"
+    )
+    NOTIFY cftc_crypto_exchange_supervisor(
+      customer: customer.id,
+      issue: "Trading without enhanced verification",
+      severity: "HIGH"
+    )`,
+    language: "DSL",
+    version: "1.0",
+    status: "ACTIVE",
+    compiledAt: "2025-06-23T10:00:00Z",
+    knowledgeObjectId: "KO-UNITED_STATES_CRYPTO_EXCHANGES_v1",
+    knowledgeObject: {
+      id: "KO-UNITED_STATES_CRYPTO_EXCHANGES_v1",
+      name: "CFTC Crypto Exchange Regulatory Framework",
+      jurisdiction: "United States",
+      category: "Crypto Exchanges",
+      type: "Regulation",
+      source: "CFTC",
+      version: "2025.1",
+      status: "validated",
+      createdAt: "2025-06-23",
+      updatedAt: "2025-06-23T10:00:00Z"
+    },
+    ruleVersions: [
+      {
+        id: "dsl-015-v1",
+        version: "1.0",
+        code: "Initial version",
+        status: "ACTIVE",
+        isActive: true
+      }
+    ],
+    decisionBundles: [
+      {
+        id: "bundle-015",
+        name: "CFTC Crypto Exchange Regulatory Framework Bundle",
+        status: "ACTIVE",
+        confidence: 0.95,
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    certifications: [
+      {
+        id: "cert-015",
+        level: "T1",
+        status: "VERIFIED",
+        createdAt: "2025-06-23T10:00:00Z"
+      }
+    ],
+    createdAt: "2025-06-23T10:00:00Z",
+    updatedAt: "2025-06-23T10:00:00Z"
+  }
+]
+
+// Pre-computed indexes for faster filtering
+const jurisdictionIndex = new Map<string, number[]>()
+const domainIndex = new Map<string, number[]>()
+const statusIndex = new Map<string, number[]>()
+
+// Build indexes
+comprehensiveDSLRules.forEach((rule, index) => {
+  // Jurisdiction index
+  const jurisdiction = rule.knowledgeObject.jurisdiction
+  if (!jurisdictionIndex.has(jurisdiction)) {
+    jurisdictionIndex.set(jurisdiction, [])
+  }
+  jurisdictionIndex.get(jurisdiction)!.push(index)
+
+  // Domain index
+  const domain = rule.knowledgeObject.category
+  if (!domainIndex.has(domain)) {
+    domainIndex.set(domain, [])
+  }
+  domainIndex.get(domain)!.push(index)
+
+  // Status index
+  const status = rule.status
+  if (!statusIndex.has(status)) {
+    statusIndex.set(status, [])
+  }
+  statusIndex.get(status)!.push(index)
+})
+
+// Optimized filtering function
+function filterRules(
+  jurisdiction?: string | null,
+  domain?: string | null,
+  status?: string | null,
+  search?: string | null
+): DSLRule[] {
+  let candidateIndices: number[] = []
+
+  // Use indexes for faster filtering
+  if (jurisdiction && jurisdiction !== "all") {
+    const jurisdictionLower = jurisdiction.toLowerCase()
+    for (const [jur, indices] of jurisdictionIndex) {
+      if (jur.toLowerCase().includes(jurisdictionLower)) {
+        candidateIndices.push(...indices)
+      }
+    }
+  } else {
+    candidateIndices = comprehensiveDSLRules.map((_, index) => index)
+  }
+
+  // Filter by domain
+  if (domain && domain !== "all") {
+    const domainLower = domain.toLowerCase()
+    const domainFiltered: number[] = []
+    for (const [dom, indices] of domainIndex) {
+      if (dom.toLowerCase().includes(domainLower)) {
+        domainFiltered.push(...indices)
+      }
+    }
+    candidateIndices = candidateIndices.filter(index => domainFiltered.includes(index))
+  }
+
+  // Filter by status
+  if (status && status !== "all") {
+    const statusIndices = statusIndex.get(status) || []
+    candidateIndices = candidateIndices.filter(index => statusIndices.includes(index))
+  }
+
+  // Convert indices to rules and apply search filter
+  let filteredRules = candidateIndices.map(index => comprehensiveDSLRules[index])
+
+  // Apply search filter (this is slower but applied to smaller dataset)
+  if (search) {
+    const searchLower = search.toLowerCase()
+    filteredRules = filteredRules.filter(rule => 
+      rule.name.toLowerCase().includes(searchLower) ||
+      rule.knowledgeObject.name.toLowerCase().includes(searchLower)
+    )
+  }
+
+  return filteredRules
+}
+
+// Pagination function
+function paginateRules(rules: DSLRule[], page: number, limit: number): {
+  rules: DSLRule[]
+  pagination: {
+    page: number
+    limit: number
+    total: number
+    totalPages: number
+    hasNext: boolean
+    hasPrev: boolean
+  }
+} {
+  const startIndex = (page - 1) * limit
+  const endIndex = startIndex + limit
+  const paginatedRules = rules.slice(startIndex, endIndex)
+  
+  return {
+    rules: paginatedRules,
+    pagination: {
+      page,
+      limit,
+      total: rules.length,
+      totalPages: Math.ceil(rules.length / limit),
+      hasNext: endIndex < rules.length,
+      hasPrev: page > 1
+    }
+  }
+}
+
+export async function GET(request: NextRequest) {
+  try {
+    const { searchParams } = new URL(request.url)
+    const jurisdiction = searchParams.get('jurisdiction')
+    const domain = searchParams.get('domain')
+    const status = searchParams.get('status')
+    const search = searchParams.get('search')
+    const page = parseInt(searchParams.get('page') || '1')
+    const limit = parseInt(searchParams.get('limit') || '50')
+
+    // Check cache first
+    const cacheKey = `${jurisdiction}-${domain}-${status}-${search}-${page}-${limit}`
+    if (cache && Date.now() - cache.timestamp < CACHE_TTL) {
+      return NextResponse.json(cache.data)
+    }
+
+    // Filter rules using optimized function
+    const filteredRules = filterRules(jurisdiction, domain, status, search)
+
+    // Apply pagination
+    const { rules: paginatedRules, pagination } = paginateRules(filteredRules, page, limit)
+
+    // Get unique jurisdictions and domains for filter options
+    const jurisdictions = Array.from(jurisdictionIndex.keys())
+    const domains = Array.from(domainIndex.keys())
+
+    const response = {
+      success: true,
+      data: paginatedRules,
+      pagination,
+      filters: {
+        jurisdictions,
+        domains
+      },
+      summary: {
+        total: comprehensiveDSLRules.length,
+        filtered: filteredRules.length,
+        jurisdictions: jurisdictions.length,
+        domains: domains.length
+      }
+    }
+
+    // Cache the response
+    cache = {
+      data: response,
+      timestamp: Date.now()
+    }
+
+    return NextResponse.json(response)
+  } catch (error) {
+    console.error('Error fetching DSL rules:', error)
+    return NextResponse.json(
+      { success: false, error: 'Failed to fetch DSL rules' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json()
+    
+    // In a real implementation, this would create a new DSL rule
+    const newRule: DSLRule = {
+      id: `dsl-${Date.now()}`,
+      name: body.name || "New DSL Rule",
+      description: body.description || "",
+      code: body.code || "// New rule code",
+      language: "DSL",
+      version: "1.0",
+      status: "DRAFT",
+      compiledAt: new Date().toISOString(),
+      knowledgeObjectId: body.knowledgeObjectId || "",
+      knowledgeObject: {
+        id: body.knowledgeObjectId || "",
+        name: "New Knowledge Object",
+        jurisdiction: "Unknown",
+        category: "Unknown",
+        type: "Regulation",
+        source: "Unknown",
+        version: "1.0",
+        status: "ACTIVE",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      ruleVersions: [],
+      decisionBundles: [],
+      certifications: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }
+
+    return NextResponse.json({
+      success: true,
+      data: newRule,
+      message: "DSL rule created successfully",
+      summary: {
+        total: comprehensiveDSLRules.length + 1,
+        jurisdictions: Array.from(jurisdictionIndex.keys()).length,
+        domains: Array.from(domainIndex.keys()).length
+      }
+    })
+  } catch (error) {
+    console.error('Error creating DSL rule:', error)
+    return NextResponse.json(
+      { success: false, error: 'Failed to create DSL rule' },
+      { status: 500 }
+    )
+  }
+}

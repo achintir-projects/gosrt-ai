@@ -1,0 +1,10 @@
+{
+  "policy_id": "AML-2025-001",
+  "scope": "Anti-Money Laundering",
+  "auto_generated": true,
+  "controls": [
+    {"id": "C1", "name": "Transaction Threshold Monitoring", "value": "10,000 USD"},
+    {"id": "C2", "name": "Geographic Risk Screening", "value": ["NG","AE"]},
+    {"id": "C3", "name": "Customer Due Diligence", "value": "Mandatory for flagged entities"}
+  ]
+}

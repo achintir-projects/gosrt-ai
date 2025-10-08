@@ -1,0 +1,740 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Core GOSRT Models (v1.0)
+
+model KnowledgeObject {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  type        String   // "REGULATION", "POLICY", "STANDARD", "GUIDELINE"
+  source      String   // Regulatory source (FATF, ESMA, SEC, etc.)
+  content     String   // Raw regulatory text
+  version     String
+  jurisdiction String
+  category    String   // "AML", "KYC", "DATA_PRIVACY", etc.
+  trustTier   String   // "T0", "T1", "T2"
+  status      String   @default("ACTIVE") // "ACTIVE", "ARCHIVED", "DRAFT"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relationships
+  dslRules     DSLRule[]
+  decisionBundles DecisionBundle[]
+  regulatoryFeeds RegulatoryFeed[]
+  
+  @@map("knowledge_objects")
+}
+
+model DSLRule {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  code        String   // DSL code
+  language    String   @default("GOSRT_DSL")
+  version     String
+  status      String   @default("DRAFT") // "DRAFT", "ACTIVE", "DEPRECATED"
+  compiledAt  DateTime?
+  
+  // Foreign keys
+  knowledgeObjectId String
+  knowledgeObject   KnowledgeObject @relation(fields: [knowledgeObjectId], references: [id])
+  
+  // Relationships
+  decisionBundles DecisionBundle[]
+  ruleVersions     RuleVersion[]
+  regulatorCoSignatures RegulatorCoSignature[]
+  certifications Certification[]
+  multiModelChampions MultiModelChampion[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("dsl_rules")
+}
+
+model DecisionBundle {
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  decisionData    String   // JSON decision data
+  explanation     String   // AI-generated explanation
+  confidence      Float    // 0.0 to 1.0
+  status          String   @default("PENDING") // "PENDING", "COMPLETED", "FAILED"
+  
+  // Cryptographic fields
+  hash            String?  // SHA-256 hash of decision data
+  signature       String?  // Dilithium signature
+  zkProof         String?  // Zero-knowledge proof
+  proofVerified   Boolean  @default(false)
+  
+  // Foreign keys
+  knowledgeObjectId String?
+  knowledgeObject   KnowledgeObject? @relation(fields: [knowledgeObjectId], references: [id])
+  dslRuleId        String?
+  dslRule          DSLRule? @relation(fields: [dslRuleId], references: [id])
+  
+  // Relationships
+  zkProofs        ZKProof[]
+  regulatorySignatures RegulatorySignature[]
+  deploymentRecords DeploymentRecord[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("decision_bundles")
+}
+
+model RegulatoryFeed {
+  id              String   @id @default(cuid())
+  name            String
+  type            String   // "FATF", "ESMA", "SEC", "CBUAE", "MAS", "FCA"
+  url             String
+  lastSync        DateTime
+  status          String   @default("ACTIVE") // "ACTIVE", "ERROR", "SYNCING"
+  trustTier       String   // "T0", "T1", "T2"
+  updateFrequency String   // "HOURLY", "DAILY", "WEEKLY"
+  coverage        String   // JSON array of covered jurisdictions/categories
+  
+  // Foreign keys
+  knowledgeObjectId String?
+  knowledgeObject   KnowledgeObject? @relation(fields: [knowledgeObjectId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("regulatory_feeds")
+}
+
+model ZKProof {
+  id          String   @id @default(cuid())
+  proofType   String   // "DECISION", "COMPLIANCE", "AUDIT"
+  proofData   String   // ZK proof data
+  verified    Boolean  @default(false)
+  verifiedAt  DateTime?
+  
+  // Foreign keys
+  decisionBundleId String?
+  decisionBundle   DecisionBundle? @relation(fields: [decisionBundleId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("zk_proofs")
+}
+
+model CrossDomainWorkflow {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  domains     String   // JSON array of domains involved
+  agents      String   // JSON array of agent configurations
+  status      String   @default("DRAFT") // "DRAFT", "ACTIVE", "COMPLETED", "FAILED"
+  executionLog String? // JSON execution log
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("cross_domain_workflows")
+}
+
+model AgentPack {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  domain      String   // "COMMERCIAL_BANKING", "PAYMENTS", etc.
+  status      String   @default("ACTIVE") // "ACTIVE", "BETA", "INACTIVE"
+  capabilities String // JSON array of capabilities
+  config      String   // Agent configuration
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("agent_packs")
+}
+
+model ImmutableLog {
+  id          String   @id @default(cuid())
+  hash        String   // SHA-256 hash
+  data        String   // Original data (can be encrypted)
+  timestamp   DateTime @default(now())
+  source      String   // Source system/process
+  verified    Boolean  @default(false)
+  
+  createdAt DateTime @default(now())
+  
+  @@map("immutable_logs")
+}
+
+// GOSRT Standard v1.1 - New Modules
+
+// Module 1: Developer Ecosystem & SDKs
+model SDKPackage {
+  id          String   @id @default(cuid())
+  name        String
+  version     String
+  language    String   // "PYTHON", "JAVASCRIPT", "JAVA"
+  description String?
+  packageData String   // SDK code/stubs
+  documentation String // API documentation
+  status      String   @default("ACTIVE") // "ACTIVE", "DEPRECATED", "BETA"
+  downloadCount Int    @default(0)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("sdk_packages")
+}
+
+model MarketplaceAsset {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "DSL_RULE", "AGENT_PACK", "COMPLIANCE_ASSET"
+  description String?
+  assetData   String   // Asset content/config
+  price       Float?   // Price in credits
+  creatorId   String   // Creator identifier
+  rating      Float    @default(0.0) // 0.0 to 5.0
+  downloadCount Int    @default(0)
+  status      String   @default("ACTIVE") // "ACTIVE", "REVIEW", "SUSPENDED"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("marketplace_assets")
+}
+
+model SandboxSession {
+  id          String   @id @default(cuid())
+  name        String
+  regulatorId String   // Regulator identifier
+  description String?
+  testData    String   // JSON test data
+  status      String   @default("ACTIVE") // "ACTIVE", "COMPLETED", "FAILED"
+  results     String?  // JSON test results
+  coSigned    Boolean  @default(false)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("sandbox_sessions")
+}
+
+// Module 2: Resilience & Self-Healing Engine
+model RuleVersion {
+  id          String   @id @default(cuid())
+  dslRuleId   String
+  version     String
+  code        String
+  status      String   // "CHAMPION", "CHALLENGER", "ROLLED_BACK"
+  testResults String? // JSON test results
+  isActive    Boolean  @default(false)
+  rollbackReason String?
+  
+  // Foreign keys
+  dslRule     DSLRule @relation(fields: [dslRuleId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("rule_versions")
+}
+
+model ChaosTest {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "FAULT_INJECTION", "ADVERSARIAL", "LOAD_TEST"
+  target      String   // Target system/component
+  parameters  String   // JSON test parameters
+  status      String   @default("PENDING") // "PENDING", "RUNNING", "COMPLETED", "FAILED"
+  results     String?  // JSON test results
+  severity    String   @default("MEDIUM") // "LOW", "MEDIUM", "HIGH", "CRITICAL"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("chaos_tests")
+}
+
+model FraudMutation {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // "SYNTHETIC_FRAUD", "KYC_SPOOFING", "AML_LAYERING"
+  pattern     String   // JSON fraud pattern
+  description String?
+  detectionRules String // JSON detection rules
+  difficulty  String   @default("MEDIUM") // "EASY", "MEDIUM", "HARD"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("fraud_mutations")
+}
+
+// Module 3: Federated Risk Exchange (Network Effects Engine)
+model RiskSignal {
+  id          String   @id @default(cuid())
+  signalType  String   // "FRAUD", "AML", "COMPLIANCE_VIOLATION"
+  category    String   // Specific category within type
+  severity    String   // "LOW", "MEDIUM", "HIGH", "CRITICAL"
+  confidence  Float    // 0.0 to 1.0
+  dataHash    String   // Hash of original data (privacy-preserving)
+  metadata    String   // JSON metadata (anonymized)
+  contributorId String
+  verified    Boolean  @default(false)
+  verificationCount Int @default(0)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relationships
+  zkProofAttachments ZKProofAttachment[]
+  contributions Contribution[]
+  
+  @@map("risk_signals")
+}
+
+model ContributorProfile {
+  id          String   @id @default(cuid())
+  name        String
+  organization String?
+  tier        String   @default("BRONZE") // "BRONZE", "SILVER", "GOLD", "PLATINUM", "DIAMOND"
+  reputationScore Float @default(0.0) // 0.0 to 100.0
+  signalsContributed Int @default(0)
+  verificationAccuracy Float @default(0.0) // 0.0 to 1.0
+  status      String   @default("ACTIVE") // "ACTIVE", "SUSPENDED", "VERIFIED"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relationships
+  contributions Contribution[]
+  
+  @@map("contributor_profiles")
+}
+
+model IncentiveLedger {
+  id          String   @id @default(cuid())
+  contributorId String
+  type        String   // "SIGNAL_BONUS", "VERIFICATION_REWARD", "MONTHLY_BONUS"
+  amount      Int      // Credits awarded
+  description String
+  referenceId String?  // Reference to signal/test/etc.
+  
+  createdAt DateTime @default(now())
+  
+  @@map("incentive_ledgers")
+}
+
+// Module 4: Compliance Asset Generator
+model ComplianceAsset {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "DOCKER_SERVICE", "SDK_CONNECTOR", "API_ENDPOINT"
+  sourceDSL   String   // Source DSL rule ID
+  generatedConfig String // Generated configuration
+  template    String   // Asset template
+  status      String   @default("GENERATED") // "GENERATED", "DEPLOYED", "DEPRECATED"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relationships
+  generatedServices GeneratedService[]
+  
+  @@map("compliance_assets")
+}
+
+model GeneratedService {
+  id          String   @id @default(cuid())
+  assetId     String
+  name        String
+  serviceType String   // "KYC_API", "AML_API", "HIPAA_API", etc.
+  dockerfile  String   // Generated Docker configuration
+  endpoints   String   // JSON API endpoints
+  sdkStubs    String   // SDK integration stubs
+  status      String   @default("READY") // "READY", "DEPLOYING", "DEPLOYED", "FAILED"
+  
+  // Foreign keys
+  asset       ComplianceAsset @relation(fields: [assetId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relationships
+  deploymentRecords DeploymentRecord[]
+  
+  @@map("generated_services")
+}
+
+model DeploymentRecord {
+  id          String   @id @default(cuid())
+  serviceId   String
+  environment String   // "DEVELOPMENT", "STAGING", "PRODUCTION"
+  status      String   @default("PENDING") // "PENDING", "DEPLOYED", "FAILED", "ROLLED_BACK"
+  deploymentUrl String?
+  logs        String?  // Deployment logs
+  metrics     String?  // Performance metrics
+  
+  // Foreign keys
+  service     GeneratedService @relation(fields: [serviceId], references: [id])
+  decisionBundleId String?
+  decisionBundle DecisionBundle? @relation(fields: [decisionBundleId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("deployment_records")
+}
+
+// Module 5: Governance & Standards Layer
+model GovernanceWorkflow {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "CAB_APPROVAL", "CHANGE_REQUEST", "COMPLIANCE_REVIEW"
+  status      String   @default("PENDING") // "PENDING", "IN_REVIEW", "APPROVED", "REJECTED"
+  priority    String   @default("MEDIUM") // "LOW", "MEDIUM", "HIGH", "CRITICAL"
+  requestor   String   // Requestor identifier
+  description String
+  payload     String   // JSON workflow payload
+  approvals   String?  // JSON approval chain
+  completedAt DateTime?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("governance_workflows")
+}
+
+model RACIRole {
+  id          String   @id @default(cuid())
+  entityId    String   // DSL rule, Decision Bundle, etc.
+  entityType   String   // "DSL_RULE", "DECISION_BUNDLE", "COMPLIANCE_ASSET"
+  responsible String  // Responsible party
+  accountable  String  // Accountable party
+  consulted   String? // Consulted parties (JSON array)
+  informed    String? // Informed parties (JSON array)
+  effectiveFrom DateTime
+  effectiveTo DateTime?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("raci_roles")
+}
+
+model RegulatorySignature {
+  id          String   @id @default(cuid())
+  decisionBundleId String
+  regulatorId String
+  signature   String   // Digital signature
+  timestamp   DateTime
+  status      String   @default("PENDING") // "PENDING", "VERIFIED", "REJECTED"
+  comments    String?
+  
+  // Foreign keys
+  decisionBundle DecisionBundle @relation(fields: [decisionBundleId], references: [id])
+  
+  createdAt DateTime @default(now())
+  
+  @@map("regulatory_signatures")
+}
+
+// GOSRT Standard v2.0 - Next-Layer Differentiation
+
+// Module 1: Regulator Co-Creation Layer
+model RegulatorProfile {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "CENTRAL_BANK", "FINANCIAL_REGULATOR", "DATA_PROTECTION", etc.
+  jurisdiction String
+  contact     String?
+  permissions String   // JSON permissions object
+  isActive    Boolean  @default(true)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relationships
+  coSignatures RegulatorCoSignature[]
+  sandboxSessions RegulatorSandboxSession[]
+  certifications Certification[]
+  
+  @@map("regulator_profiles")
+}
+
+model RegulatorCoSignature {
+  id          String   @id @default(cuid())
+  regulatorId String
+  dslRuleId   String
+  signature   String   // Digital signature
+  timestamp   DateTime
+  status      String   @default("PENDING") // "PENDING", "VERIFIED", "REJECTED"
+  comments    String?
+  
+  // Foreign keys
+  regulator   RegulatorProfile @relation(fields: [regulatorId], references: [id])
+  dslRule     DSLRule @relation(fields: [dslRuleId], references: [id])
+  
+  createdAt DateTime @default(now())
+  
+  @@map("regulator_co_signatures")
+}
+
+model RegulatorSandboxSession {
+  id          String   @id @default(cuid())
+  regulatorId String
+  name        String
+  description String?
+  testData    String   // JSON test data
+  status      String   @default("ACTIVE") // "ACTIVE", "COMPLETED", "FAILED"
+  results     String?  // JSON test results
+  pushedRules String?  // JSON array of pushed rule IDs
+  
+  // Foreign keys
+  regulator   RegulatorProfile @relation(fields: [regulatorId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("regulator_sandbox_sessions")
+}
+
+model Certification {
+  id          String   @id @default(cuid())
+  regulatorId String
+  dslRuleId   String
+  level       String   // "BASIC", "INTERMEDIATE", "ADVANCED"
+  status      String   @default("PENDING") // "PENDING", "CERTIFIED", "REVOKED"
+  validFrom   DateTime
+  validTo     DateTime?
+  metadata    String?  // JSON certification metadata
+  
+  // Foreign keys
+  regulator   RegulatorProfile @relation(fields: [regulatorId], references: [id])
+  dslRule     DSLRule @relation(fields: [dslRuleId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("certifications")
+}
+
+// Module 2: Glassbox Standard v2.0
+model GlassboxSpec {
+  id          String   @id @default(cuid())
+  version     String   // "2.0"
+  schema      String   // JSON schema for DSL + DecisionBundle
+  description String?
+  examples    String   // JSON examples
+  status      String   @default("ACTIVE") // "ACTIVE", "DRAFT", "DEPRECATED"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("glassbox_specs")
+}
+
+model SDKPublication {
+  id          String   @id @default(cuid())
+  name        String
+  language    String   // "PYTHON", "JAVASCRIPT", "JAVA"
+  version     String
+  packageUrl  String   // npm, PyPI, Maven URL
+  repository  String   // GitHub repository
+  status      String   @default("PUBLISHED") // "PUBLISHED", "UNPUBLISHED", "DEPRECATED"
+  downloadCount Int   @default(0)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("sdk_publications")
+}
+
+// Module 3: Compliance Asset Store
+model AssetStore {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "MICROSERVICE", "SDK", "API"
+  category    String   // "FINANCIAL", "HEALTHCARE", "ESG", etc.
+  description String?
+  metadata    String   // JSON metadata (sector, regulation, jurisdiction, pricing)
+  publisherId String
+  price       Float?   // Price in credits
+  rating      Float    @default(0.0) // 0.0 to 5.0
+  downloadCount Int    @default(0)
+  status      String   @default("ACTIVE") // "ACTIVE", "REVIEW", "SUSPENDED"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Foreign keys
+  publisher   Publisher @relation(fields: [publisherId], references: [id])
+  
+  // Relationships
+  transactions Transaction[]
+  
+  @@map("asset_stores")
+}
+
+model Publisher {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "INDIVIDUAL", "ORGANIZATION"
+  contact     String?
+  reputation  Float    @default(0.0) // 0.0 to 100.0
+  status      String   @default("ACTIVE") // "ACTIVE", "SUSPENDED", "VERIFIED"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relationships
+  assets      AssetStore[]
+  
+  @@map("publishers")
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  assetId     String
+  buyerId     String
+  amount      Float    // Transaction amount
+  commission  Float    // Platform commission
+  status      String   @default("PENDING") // "PENDING", "COMPLETED", "REFUNDED"
+  
+  // Foreign keys
+  asset       AssetStore @relation(fields: [assetId], references: [id])
+  
+  createdAt DateTime @default(now())
+  
+  @@map("transactions")
+}
+
+// Module 4: Global Federated Risk Network
+model PrivacyFilter {
+  id          String   @id @default(cuid())
+  type        String   // "DIFFERENTIAL_PRIVACY", "K_ANONYMITY", "HASHING"
+  parameters  String   // JSON filter parameters
+  strength    String   // "LOW", "MEDIUM", "HIGH"
+  isActive    Boolean  @default(true)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("privacy_filters")
+}
+
+model ZKProofAttachment {
+  id          String   @id @default(cuid())
+  riskSignalId String
+  proofType   String   // "VALIDITY", "CONTRIBUTION", "REPUTATION"
+  proofData   String   // ZK proof data
+  verified    Boolean  @default(false)
+  verifiedAt  DateTime?
+  
+  // Foreign keys
+  riskSignal  RiskSignal @relation(fields: [riskSignalId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("zk_proof_attachments")
+}
+
+model Contribution {
+  id          String   @id @default(cuid())
+  contributorId String
+  riskSignalId String
+  type        String   // "SIGNAL", "VERIFICATION", "FEEDBACK"
+  impact      Float    // 0.0 to 1.0
+  rewards     Int      // Points awarded
+  
+  // Foreign keys
+  contributor ContributorProfile @relation(fields: [contributorId], references: [id])
+  riskSignal  RiskSignal @relation(fields: [riskSignalId], references: [id])
+  
+  createdAt DateTime @default(now())
+  
+  @@map("contributions")
+}
+
+// Module 5: Self-Healing at Scale
+model MultiModelChampion {
+  id          String   @id @default(cuid())
+  name        String
+  dslRuleId   String
+  models      String   // JSON array of model configurations
+  selectionCriteria String // JSON selection criteria (accuracy, fairness, etc.)
+  activeModel Int      // Index of active model
+  status      String   @default("ACTIVE") // "ACTIVE", "PAUSED", "DEPRECATED"
+  
+  // Foreign keys
+  dslRule     DSLRule @relation(fields: [dslRuleId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("multi_model_champions")
+}
+
+model TestRun {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // "CHAOS", "MUTATION", "LOAD", "RECOVERY"
+  target      String   // Target system/component
+  parameters  String   // JSON test parameters
+  results     String?  // JSON test results
+  status      String   @default("PENDING") // "PENDING", "RUNNING", "COMPLETED", "FAILED"
+  duration    Int?     // Test duration in milliseconds
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("test_runs")
+}
+
+model MutationCase {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // "ADVERSARIAL", "EDGE_CASE", "STRESS_TEST"
+  pattern     String   // JSON mutation pattern
+  expected    String   // JSON expected behavior
+  actual      String?  // JSON actual behavior
+  passed      Boolean?  // Test result
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@map("mutation_cases")
+}
+
+// Legacy models (can be removed if not needed)
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

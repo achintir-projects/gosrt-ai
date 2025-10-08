@@ -1,0 +1,11 @@
+{
+  "evidence_id": "EV-2025-045",
+  "org_id": "fintech_demo",
+  "timestamp": "2025-06-05T12:45:00Z",
+  "actions": [
+    {"agent": "IngestionAgent", "result": "5 transactions processed"},
+    {"agent": "PolicyAgent", "result": "AML policy auto-generated"},
+    {"agent": "EvidenceAgent", "result": "Audit trail created"}
+  ],
+  "watermark": "ts:1738190400:sig:ABCD1234..."
+}
