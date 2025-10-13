@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
     'preview-chat-*.space.z.ai',
     'localhost:3000'
   ],
+  // Enable static export for Netlify deployment
+  output: 'export',
+  // Disable trailing slash for static export
+  trailingSlash: false,
+  // Set base path for static export
+  basePath: '',
+  // Disable image optimization for static export
+  images: {
+    unoptimized: true
+  },
   webpack: (config, { dev }) => {
     if (dev) {
       // Don't ignore file changes - we want hot reloading
