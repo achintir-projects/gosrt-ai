@@ -1,0 +1,1190 @@
+{
+  "analysisDate": "2025-10-10T04:28:30.959Z",
+  "totalJurisdictions": 52,
+  "totalDomains": 9,
+  "jurisdictions": [
+    "United States",
+    "Canada",
+    "United Kingdom",
+    "Germany",
+    "Singapore",
+    "United Arab Emirates",
+    "Australia",
+    "Japan",
+    "Switzerland",
+    "Hong Kong",
+    "France",
+    "Netherlands",
+    "Sweden",
+    "South Korea",
+    "Brazil",
+    "India",
+    "Italy",
+    "Spain",
+    "Belgium",
+    "Austria",
+    "Denmark",
+    "Norway",
+    "Finland",
+    "Poland",
+    "Mexico",
+    "Argentina",
+    "Chile",
+    "Colombia",
+    "Peru",
+    "South Africa",
+    "Nigeria",
+    "Kenya",
+    "Egypt",
+    "Morocco",
+    "Thailand",
+    "Malaysia",
+    "Indonesia",
+    "Philippines",
+    "Vietnam",
+    "Israel",
+    "Turkey",
+    "Saudi Arabia",
+    "Qatar",
+    "Kuwait",
+    "Bahrain",
+    "Oman",
+    "New Zealand",
+    "China",
+    "Pakistan",
+    "Ghana",
+    "Ireland",
+    "European Union"
+  ],
+  "domains": [
+    "RegTech",
+    "Payments",
+    "Crypto/Blockchain",
+    "Digital Banking",
+    "Lending",
+    "Insurance",
+    "WealthTech",
+    "ESG",
+    "Healthcare"
+  ],
+  "missingCombinations": [
+    {
+      "jurisdiction": "Germany",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Germany",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Singapore",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Singapore",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "United Arab Emirates",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "United Arab Emirates",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Japan",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Japan",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Switzerland",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Switzerland",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Hong Kong",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Hong Kong",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "France",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "France",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Netherlands",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Netherlands",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Sweden",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Sweden",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "South Korea",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "South Korea",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Brazil",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Brazil",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "India",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "India",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Italy",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Italy",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Italy",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Italy",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Italy",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Spain",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Spain",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Spain",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Spain",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Spain",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Belgium",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Belgium",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Belgium",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Belgium",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Belgium",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Austria",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Austria",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Austria",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Austria",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Austria",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Denmark",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Denmark",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Denmark",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Denmark",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Denmark",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Norway",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Norway",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Norway",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Norway",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Norway",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Finland",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Finland",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Finland",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Finland",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Finland",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Poland",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Poland",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Poland",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Poland",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Poland",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Mexico",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Mexico",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Mexico",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Mexico",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Mexico",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Argentina",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Argentina",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Argentina",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Argentina",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Argentina",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Chile",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Chile",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Chile",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Chile",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Chile",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Colombia",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Colombia",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Colombia",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Colombia",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Colombia",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Peru",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Peru",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Peru",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Peru",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Peru",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "South Africa",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "South Africa",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "South Africa",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "South Africa",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "South Africa",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Nigeria",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Nigeria",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Nigeria",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Nigeria",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Nigeria",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kenya",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kenya",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kenya",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kenya",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kenya",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Egypt",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Egypt",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Egypt",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Egypt",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Egypt",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Morocco",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Morocco",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Morocco",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Morocco",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Morocco",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Thailand",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Thailand",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Thailand",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Thailand",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Thailand",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Malaysia",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Malaysia",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Malaysia",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Malaysia",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Malaysia",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Indonesia",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Indonesia",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Indonesia",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Indonesia",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Indonesia",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Philippines",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Philippines",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Philippines",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Philippines",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Philippines",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Vietnam",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Vietnam",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Vietnam",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Vietnam",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Vietnam",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Israel",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Israel",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Israel",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Israel",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Israel",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Turkey",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Turkey",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Turkey",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Turkey",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Turkey",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Saudi Arabia",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Saudi Arabia",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Saudi Arabia",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Saudi Arabia",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Saudi Arabia",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Qatar",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Qatar",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Qatar",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Qatar",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Qatar",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kuwait",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kuwait",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kuwait",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kuwait",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Kuwait",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Bahrain",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Bahrain",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Bahrain",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Bahrain",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Bahrain",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Oman",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Oman",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Oman",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Oman",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Oman",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "New Zealand",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "New Zealand",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "New Zealand",
+      "domain": "WealthTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "New Zealand",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "New Zealand",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "ESG",
+      "count": 0
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "Healthcare",
+      "count": 0
+    },
+    {
+      "jurisdiction": "European Union",
+      "domain": "RegTech",
+      "count": 0
+    },
+    {
+      "jurisdiction": "European Union",
+      "domain": "Payments",
+      "count": 0
+    },
+    {
+      "jurisdiction": "European Union",
+      "domain": "Crypto/Blockchain",
+      "count": 0
+    },
+    {
+      "jurisdiction": "European Union",
+      "domain": "Digital Banking",
+      "count": 0
+    },
+    {
+      "jurisdiction": "European Union",
+      "domain": "Lending",
+      "count": 0
+    },
+    {
+      "jurisdiction": "European Union",
+      "domain": "Insurance",
+      "count": 0
+    },
+    {
+      "jurisdiction": "European Union",
+      "domain": "WealthTech",
+      "count": 0
+    }
+  ],
+  "lowCoverageCombinations": [
+    {
+      "jurisdiction": "China",
+      "domain": "RegTech",
+      "count": 1
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "Payments",
+      "count": 1
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "Crypto/Blockchain",
+      "count": 1
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "Digital Banking",
+      "count": 1
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "Lending",
+      "count": 1
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "Insurance",
+      "count": 1
+    },
+    {
+      "jurisdiction": "China",
+      "domain": "WealthTech",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "RegTech",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "Payments",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "Crypto/Blockchain",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "Digital Banking",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "Lending",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "Insurance",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Pakistan",
+      "domain": "WealthTech",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "RegTech",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "Payments",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "Crypto/Blockchain",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "Digital Banking",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "Lending",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "Insurance",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ghana",
+      "domain": "WealthTech",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "RegTech",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "Payments",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "Crypto/Blockchain",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "Digital Banking",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "Lending",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "Insurance",
+      "count": 1
+    },
+    {
+      "jurisdiction": "Ireland",
+      "domain": "WealthTech",
+      "count": 1
+    }
+  ],
+  "summary": {
+    "totalPossible": 468,
+    "existingCombinations": 274,
+    "missingCombinations": 194,
+    "coveragePercentage": "58.5"
+  }
+}

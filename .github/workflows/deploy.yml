@@ -1,0 +1,138 @@
+name: Deploy to AWS Elastic Beanstalk
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  AWS_REGION: us-east-1
+  EB_APP_NAME: gosrt-regulatory-dsl
+  EB_ENV_NAME: production
+  S3_BUCKET: gosrt-deployment-bucket
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Run linting
+      run: npm run lint
+    
+    - name: Run tests
+      run: npm test
+    
+    - name: Build application
+      run: npm run build
+    
+    - name: Generate Prisma client
+      run: npm run db:generate
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Build application
+      run: npm run build
+    
+    - name: Generate Prisma client
+      run: npm run db:generate
+    
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+    
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+    
+    - name: Build, tag, and push Docker image to Amazon ECR
+      id: build-image
+      env:
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        ECR_REPOSITORY: gosrt-app
+        IMAGE_TAG: ${{ github.sha }}
+      run: |
+        docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+        docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+        echo "::set-output name=image::$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+    
+    - name: Generate deployment package
+      run: |
+        zip -r gosrt-deployment.zip . -x "node_modules/*" ".git/*" ".next/*"
+    
+    - name: Upload to S3
+      run: |
+        aws s3 cp gosrt-deployment.zip s3://${{ env.S3_BUCKET }}/
+    
+    - name: Deploy to Elastic Beanstalk
+      run: |
+        aws elasticbeanstalk create-application-version \
+          --application-name ${{ env.EB_APP_NAME }} \
+          --version-label ${{ github.sha }} \
+          --source-bundle S3Bucket=${{ env.S3_BUCKET }},S3Key=gosrt-deployment.zip
+        
+        aws elasticbeanstalk update-environment \
+          --application-name ${{ env.EB_APP_NAME }} \
+          --environment-name ${{ env.EB_ENV_NAME }} \
+          --version-label ${{ github.sha }}
+    
+    - name: Run database migrations
+      run: |
+        # This would typically be done via SSH to the EB instance
+        # For now, we'll assume migrations are handled by the application startup
+        echo "Database migrations would run here"
+    
+    - name: Health check
+      run: |
+        # Wait for deployment to complete
+        sleep 60
+        
+        # Get EB environment URL
+        EB_URL=$(aws elasticbeanstalk describe-environments \
+          --application-name ${{ env.EB_APP_NAME }} \
+          --environment-names ${{ env.EB_ENV_NAME }} \
+          --query 'Environments[0].CNAME' \
+          --output text)
+        
+        # Test health endpoint
+        curl -f "https://$EB_URL/api/health" || exit 1
+    
+    - name: Notify deployment
+      uses: 8398a7/action-slack@v3
+      with:
+        status: ${{ job.status }}
+        channel: '#deployments'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}

@@ -1,0 +1,134 @@
+🚀 Starting GOSRT Next.js application...
+🔍 Killing existing processes...
+🧹 Cleaning build directory...
+📡 Starting development server on port 8080...
+
+> nextjs_tailwind_shadcn_ts@0.1.0 dev
+> nodemon --exec "npx tsx server.ts" --watch server.ts --watch src --ext ts,tsx,js,jsx 2>&1 | tee dev.log
+
+[33m[nodemon] 3.1.10[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): server.ts src/**/*[39m
+[33m[nodemon] watching extensions: ts,tsx,js,jsx[39m
+[32m[nodemon] starting `npx tsx server.ts`[39m
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+> Ready on http://0.0.0.0:8080
+> Socket.IO server running at ws://0.0.0.0:8080/api/socketio
+ ○ Compiling / ...
+ ✓ Compiled / in 9.9s (1586 modules)
+ GET / 200 in 11269ms
+ ○ Compiling /api/health ...
+ ✓ Compiled /api/health in 635ms (1573 modules)
+ GET /api/health 200 in 758ms
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `npx tsx server.ts`[39m
+> Ready on http://0.0.0.0:3000
+> Socket.IO server running at ws://0.0.0.0:3000/api/socketio
+ ○ Compiling / ...
+ ✓ Compiled / in 10.1s (1586 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 1890ms (1558 modules)
+ ⨯ Error: Cannot find module '/home/z/my-project/.next/server/middleware-manifest.json'
+Require stack:
+- /home/z/my-project/node_modules/next/dist/server/next-server.js
+- /home/z/my-project/node_modules/next/dist/server/dev/next-dev-server.js
+- /home/z/my-project/node_modules/next/dist/server/next.js
+- /home/z/my-project/server.ts
+    at async Server.<anonymous> (server.ts:33:6) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array]
+}
+ ⨯ Error: Cannot find module '/home/z/my-project/.next/server/middleware-manifest.json'
+Require stack:
+- /home/z/my-project/node_modules/next/dist/server/next-server.js
+- /home/z/my-project/node_modules/next/dist/server/dev/next-dev-server.js
+- /home/z/my-project/node_modules/next/dist/server/next.js
+- /home/z/my-project/server.ts
+    at async Server.<anonymous> (server.ts:33:6) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array]
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2.9s (1892 modules)
+ GET / 500 in 7798ms
+ ⨯ Error: Cannot find module '/home/z/my-project/.next/server/middleware-manifest.json'
+Require stack:
+- /home/z/my-project/node_modules/next/dist/server/next-server.js
+- /home/z/my-project/node_modules/next/dist/server/dev/next-dev-server.js
+- /home/z/my-project/node_modules/next/dist/server/next.js
+- /home/z/my-project/server.ts
+    at async Server.<anonymous> (server.ts:33:6) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array]
+}
+ GET / 500 in 247ms
+ ✓ Compiled in 516ms (1906 modules)
+ ⨯ Error: Cannot find module './vendor-chunks/@radix-ui.js'
+Require stack:
+- /home/z/my-project/.next/server/webpack-runtime.js
+- /home/z/my-project/.next/server/app/page.js
+- /home/z/my-project/node_modules/next/dist/server/require.js
+- /home/z/my-project/node_modules/next/dist/server/load-components.js
+- /home/z/my-project/node_modules/next/dist/build/utils.js
+- /home/z/my-project/node_modules/next/dist/build/swc/options.js
+- /home/z/my-project/node_modules/next/dist/build/swc/index.js
+- /home/z/my-project/node_modules/next/dist/build/next-config-ts/transpile-config.js
+- /home/z/my-project/node_modules/next/dist/server/config.js
+- /home/z/my-project/node_modules/next/dist/server/next.js
+- /home/z/my-project/server.ts
+    at __webpack_require__.f.require (.next/server/webpack-runtime.js:203:28)
+    at <unknown> (.next/server/webpack-runtime.js:111:40)
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (.next/server/webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (.next/server/webpack-runtime.js:162:22)
+    at <unknown> (.next/server/app/page.js:732:47)
+    at Object.<anonymous> (.next/server/app/page.js:735:3)
+    at async Server.<anonymous> (server.ts:33:6) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array],
+  page: '/'
+}
+ GET / 500 in 344ms
+ ✓ Compiled in 668ms (1906 modules)
+ ⨯ Error: Cannot find module './vendor-chunks/@radix-ui.js'
+Require stack:
+- /home/z/my-project/.next/server/webpack-runtime.js
+- /home/z/my-project/.next/server/app/page.js
+- /home/z/my-project/node_modules/next/dist/server/require.js
+- /home/z/my-project/node_modules/next/dist/server/load-components.js
+- /home/z/my-project/node_modules/next/dist/build/utils.js
+- /home/z/my-project/node_modules/next/dist/build/swc/options.js
+- /home/z/my-project/node_modules/next/dist/build/swc/index.js
+- /home/z/my-project/node_modules/next/dist/build/next-config-ts/transpile-config.js
+- /home/z/my-project/node_modules/next/dist/server/config.js
+- /home/z/my-project/node_modules/next/dist/server/next.js
+- /home/z/my-project/server.ts
+    at __webpack_require__.f.require (.next/server/webpack-runtime.js:203:28)
+    at <unknown> (.next/server/webpack-runtime.js:111:40)
+    at Array.reduce (<anonymous>)
+    at __webpack_require__.e (.next/server/webpack-runtime.js:110:67)
+    at Array.map (<anonymous>)
+    at __webpack_require__.X (.next/server/webpack-runtime.js:162:22)
+    at <unknown> (.next/server/app/page.js:732:47)
+    at Object.<anonymous> (.next/server/app/page.js:735:3)
+    at async Server.<anonymous> (server.ts:33:6) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array],
+  page: '/'
+}
+ GET / 500 in 321ms
+ ⚠ Blocked cross-origin request from preview-chat-b3e48d17-f7d5-4a1f-a217-4ce088266419.space.z.ai to /_next/* resource. To allow this, configure "allowedDevOrigins" in next.config
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ GET / 404 in 212ms
+ GET / 404 in 211ms
+ GET / 404 in 211ms
+ GET / 404 in 219ms
+ GET / 404 in 216ms
+ GET / 404 in 268ms
+Killed
+/home/z/my-project/start-clean.sh: line 24:  1974 Killed                  npm run dev

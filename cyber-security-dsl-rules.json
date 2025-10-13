@@ -1,0 +1,512 @@
+[
+  {
+    "id": "dsl-cyber-001",
+    "name": "EU NIS2 Directive - DSL Rule",
+    "description": "Domain Specific Language rule for EU Network and Information Security (NIS2) Directive compliance",
+    "code": "// NIS2 Directive Compliance Rule for European Union\nRULE NIS2_Compliance {\n  INPUT entity_data, security_measures, incident_reports\n  OUTPUT compliance_status, risk_level, required_actions\n  \n  // NIS2 Core Requirements\n  IF entity_data.type IN [\"essential_entity\", \"important_entity\"] THEN\n    // Security Measures Validation\n    security_score = EVALUATE_SECURITY_MEASURES(security_measures)\n    \n    // Incident Reporting Compliance\n    incident_compliance = VALIDATE_INCIDENT_REPORTING(incident_reports)\n    \n    // Risk Assessment\n    risk_level = ASSESS_NIS2_RISK(entity_data, security_score, incident_compliance)\n    \n    // Determine Compliance Status\n    IF security_score >= 0.8 AND incident_compliance >= 0.9 THEN\n      compliance_status = \"COMPLIANT\"\n      required_actions = []\n    ELSE\n      compliance_status = \"NON_COMPLIANT\"\n      required_actions = GENERATE_NIS2_ACTIONS(security_score, incident_compliance)\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    risk_level = \"LOW\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-EU_NIS2_v1",
+    "knowledgeObject": {
+      "id": "KO-EU_NIS2_v1",
+      "name": "EU NIS2 Directive - Cyber Security Regulation",
+      "jurisdiction": "European Union",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "European Commission",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-001-v1",
+        "version": "1.0",
+        "code": "Initial NIS2 compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-001",
+        "name": "EU NIS2 Directive - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-001",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-002",
+    "name": "EU DORA Regulation - DSL Rule",
+    "description": "Domain Specific Language rule for EU Digital Operational Resilience Act (DORA) compliance",
+    "code": "// DORA Compliance Rule for European Union\nRULE DORA_Compliance {\n  INPUT entity_data, resilience_measures, ict_risk_management\n  OUTPUT compliance_status, resilience_level, required_actions\n  \n  // DORA Core Requirements for Financial Entities\n  IF entity_data.sector IN [\"banking\", \"insurance\", \"investment_services\", \"crypto_asset_services\"] THEN\n    // ICT Risk Management Validation\n    risk_management_score = EVALUATE_ICT_RISK_MANAGEMENT(ict_risk_management)\n    \n    // Operational Resilience Testing\n    resilience_score = VALIDATE_RESILIENCE_MEASURES(resilience_measures)\n    \n    // Third-Party Risk Management\n    third_party_score = EVALUATE_THIRD_PARTY_RISK(entity_data)\n    \n    // Determine Overall Resilience Level\n    resilience_level = CALCULATE_DORA_RESILIENCE(risk_management_score, resilience_score, third_party_score)\n    \n    // Compliance Determination\n    IF risk_management_score >= 0.85 AND resilience_score >= 0.8 AND third_party_score >= 0.75 THEN\n      compliance_status = \"COMPLIANT\"\n      required_actions = []\n    ELSE\n      compliance_status = \"NEEDS_IMPROVEMENT\"\n      required_actions = GENERATE_DORA_ACTIONS(risk_management_score, resilience_score, third_party_score)\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    resilience_level = \"LOW\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-EU_DORA_v1",
+    "knowledgeObject": {
+      "id": "KO-EU_DORA_v1",
+      "name": "EU DORA Regulation - Cyber Security Regulation",
+      "jurisdiction": "European Union",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "European Commission",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-002-v1",
+        "version": "1.0",
+        "code": "Initial DORA compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-002",
+        "name": "EU DORA Regulation - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-002",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-003",
+    "name": "US CISA Cybersecurity Framework - DSL Rule",
+    "description": "Domain Specific Language rule for US Cybersecurity and Infrastructure Security Agency (CISA) framework compliance",
+    "code": "// CISA Cybersecurity Framework Compliance Rule for United States\nRULE CISA_Framework_Compliance {\n  INPUT entity_data, security_controls, risk_assessment\n  OUTPUT compliance_status, maturity_level, required_actions\n  \n  // CISA Framework Core Functions\n  IF entity_data.critical_infrastructure = true THEN\n    // Identify Function Compliance\n    identify_score = EVALUATE_IDENTIFY_CONTROLS(security_controls)\n    \n    // Protect Function Compliance\n    protect_score = EVALUATE_PROTECT_CONTROLS(security_controls)\n    \n    // Detect Function Compliance\n    detect_score = EVALUATE_DETECT_CONTROLS(security_controls)\n    \n    // Respond Function Compliance\n    respond_score = EVALUATE_RESPOND_CONTROLS(security_controls)\n    \n    // Recover Function Compliance\n    recover_score = EVALUATE_RECOVER_CONTROLS(security_controls)\n    \n    // Calculate Overall Maturity Level\n    maturity_level = CALCULATE_CISA_MATURITY(identify_score, protect_score, detect_score, respond_score, recover_score)\n    \n    // Compliance Determination\n    IF maturity_level >= 3 THEN\n      compliance_status = \"COMPLIANT\"\n      required_actions = []\n    ELSE\n      compliance_status = \"PARTIALLY_COMPLIANT\"\n      required_actions = GENERATE_CISA_ACTIONS(identify_score, protect_score, detect_score, respond_score, recover_score)\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    maturity_level = 1\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-US_CISA_v1",
+    "knowledgeObject": {
+      "id": "KO-US_CISA_v1",
+      "name": "US CISA Cybersecurity Framework - Cyber Security Regulation",
+      "jurisdiction": "United States",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "CISA",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-003-v1",
+        "version": "1.0",
+        "code": "Initial CISA framework compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-003",
+        "name": "US CISA Cybersecurity Framework - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-003",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-004",
+    "name": "UK Cyber Essentials Scheme - DSL Rule",
+    "description": "Domain Specific Language rule for UK Cyber Essentials and Cyber Essentials Plus compliance",
+    "code": "// UK Cyber Essentials Compliance Rule\nRULE Cyber_Essentials_Compliance {\n  INPUT entity_data, security_controls, certification_status\n  OUTPUT compliance_status, certification_level, required_actions\n  \n  // Cyber Essentials Requirements\n  IF entity_data.uk_operations = true THEN\n    // Firewall Configuration Compliance\n    firewall_score = EVALUATE_FIREWALL_CONTROLS(security_controls)\n    \n    // Secure Configuration Compliance\n    config_score = EVALUATE_SECURE_CONFIG(security_controls)\n    \n    // User Access Control Compliance\n    access_score = EVALUATE_ACCESS_CONTROL(security_controls)\n    \n    // Malware Protection Compliance\n    malware_score = EVALUATE_MALWARE_PROTECTION(security_controls)\n    \n    // Patch Management Compliance\n    patch_score = EVALUATE_PATCH_MANAGEMENT(security_controls)\n    \n    // Determine Certification Level\n    certification_level = DETERMINE_CERTIFICATION_LEVEL(firewall_score, config_score, access_score, malware_score, patch_score)\n    \n    // Compliance Determination\n    IF certification_level IN [\"CYBER_ESSENTIALS\", \"CYBER_ESSENTIALS_PLUS\"] THEN\n      compliance_status = \"COMPLIANT\"\n      required_actions = []\n    ELSE\n      compliance_status = \"NON_COMPLIANT\"\n      required_actions = GENERATE_CYBER_ESSENTIALS_ACTIONS(firewall_score, config_score, access_score, malware_score, patch_score)\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    certification_level = \"NONE\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-UK_CYBER_ESSENTIALS_v1",
+    "knowledgeObject": {
+      "id": "KO-UK_CYBER_ESSENTIALS_v1",
+      "name": "UK Cyber Essentials Scheme - Cyber Security Regulation",
+      "jurisdiction": "United Kingdom",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "UK National Cyber Security Centre",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-004-v1",
+        "version": "1.0",
+        "code": "Initial Cyber Essentials compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-004",
+        "name": "UK Cyber Essentials Scheme - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-004",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-005",
+    "name": "Singapore CSA Cybersecurity Act - DSL Rule",
+    "description": "Domain Specific Language rule for Singapore Cybersecurity Act and Critical Infrastructure Information Protection",
+    "code": "// Singapore Cybersecurity Act Compliance Rule\nRULE Singapore_CSA_Compliance {\n  INPUT entity_data, security_measures, incident_response\n  OUTPUT compliance_status, criticality_level, required_actions\n  \n  // Singapore Cybersecurity Act Requirements\n  IF entity_data.singapore_operations = true THEN\n    // Determine Critical Infrastructure Status\n    criticality_level = ASSESS_CRITICAL_INFRASTRUCTURE(entity_data)\n    \n    IF criticality_level IN [\"CRITICAL\", \"IMPORTANT\"] THEN\n      // Security Measures Validation\n      security_score = EVALUATE_SECURITY_MEASURES(security_measures)\n      \n      // Incident Response Plan Validation\n      response_score = VALIDATE_INCIDENT_RESPONSE(incident_response)\n      \n      // Compliance Officer Appointment\n      compliance_officer_score = VALIDATE_COMPLIANCE_OFFICER(entity_data)\n      \n      // Security Audit Compliance\n      audit_score = VALIDATE_SECURITY_AUDITS(entity_data)\n      \n      // Overall Compliance Assessment\n      overall_score = (security_score + response_score + compliance_officer_score + audit_score) / 4\n      \n      // Compliance Determination\n      IF overall_score >= 0.8 THEN\n        compliance_status = \"COMPLIANT\"\n        required_actions = []\n      ELSE\n        compliance_status = \"NON_COMPLIANT\"\n        required_actions = GENERATE_SINGAPORE_CSA_ACTIONS(security_score, response_score, compliance_officer_score, audit_score)\n      END IF\n    ELSE\n      compliance_status = \"NOT_APPLICABLE\"\n      required_actions = []\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    criticality_level = \"LOW\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-SINGAPORE_CSA_v1",
+    "knowledgeObject": {
+      "id": "KO-SINGAPORE_CSA_v1",
+      "name": "Singapore CSA Cybersecurity Act - Cyber Security Regulation",
+      "jurisdiction": "Singapore",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "Cyber Security Agency of Singapore",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-005-v1",
+        "version": "1.0",
+        "code": "Initial Singapore CSA compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-005",
+        "name": "Singapore CSA Cybersecurity Act - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-005",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-006",
+    "name": "Australia ACSC Essential Eight - DSL Rule",
+    "description": "Domain Specific Language rule for Australian Cyber Security Centre Essential Eight mitigation strategies",
+    "code": "// Australian ACSC Essential Eight Compliance Rule\nRULE ACSC_Essential_Eight_Compliance {\n  INPUT entity_data, mitigation_strategies, maturity_level\n  OUTPUT compliance_status, implementation_level, required_actions\n  \n  // ACSC Essential Eight Requirements\n  IF entity_data.australia_operations = true THEN\n    // Application Control Compliance\n    app_control_score = EVALUATE_APPLICATION_CONTROL(mitigation_strategies)\n    \n    // Patch Applications Compliance\n    patch_apps_score = EVALUATE_PATCH_APPLICATIONS(mitigation_strategies)\n    \n    // Configure Microsoft Office Macro Settings Compliance\n    macro_score = EVALUATE_MACRO_SETTINGS(mitigation_strategies)\n    \n    // User Application Hardening Compliance\n    hardening_score = EVALUATE_APPLICATION_HARDENING(mitigation_strategies)\n    \n    // Restrict Administrative Privileges Compliance\n    admin_score = EVALUATE_ADMIN_PRIVILEGES(mitigation_strategies)\n    \n    // Patch Operating Systems Compliance\n    patch_os_score = EVALUATE_PATCH_OS(mitigation_strategies)\n    \n    // Multi-factor Authentication Compliance\n    mfa_score = EVALUATE_MFA_IMPLEMENTATION(mitigation_strategies)\n    \n    // Regular Backups Compliance\n    backup_score = EVALUATE_BACKUP_STRATEGY(mitigation_strategies)\n    \n    // Calculate Implementation Level\n    implementation_level = CALCULATE_ESSENTIAL_EIGHT_LEVEL(app_control_score, patch_apps_score, macro_score, hardening_score, admin_score, patch_os_score, mfa_score, backup_score)\n    \n    // Compliance Determination\n    IF implementation_level >= 3 THEN\n      compliance_status = \"COMPLIANT\"\n      required_actions = []\n    ELSE\n      compliance_status = \"PARTIALLY_COMPLIANT\"\n      required_actions = GENERATE_ACSC_ACTIONS(app_control_score, patch_apps_score, macro_score, hardening_score, admin_score, patch_os_score, mfa_score, backup_score)\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    implementation_level = 1\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-AUSTRALIA_ACSC_v1",
+    "knowledgeObject": {
+      "id": "KO-AUSTRALIA_ACSC_v1",
+      "name": "Australia ACSC Essential Eight - Cyber Security Regulation",
+      "jurisdiction": "Australia",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "Australian Cyber Security Centre",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-006-v1",
+        "version": "1.0",
+        "code": "Initial ACSC Essential Eight compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-006",
+        "name": "Australia ACSC Essential Eight - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-006",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-007",
+    "name": "UAE National Cybersecurity Strategy - DSL Rule",
+    "description": "Domain Specific Language rule for UAE National Cybersecurity Strategy and Critical Infrastructure Protection",
+    "code": "// UAE National Cybersecurity Strategy Compliance Rule\nRULE UAE_Cybersecurity_Compliance {\n  INPUT entity_data, security_framework, incident_management\n  OUTPUT compliance_status, strategic_alignment, required_actions\n  \n  // UAE Cybersecurity Requirements\n  IF entity_data.uae_operations = true THEN\n    // Critical Infrastructure Classification\n    criticality_level = CLASSIFY_CRITICAL_INFRASTRUCTURE(entity_data)\n    \n    IF criticality_level IN [\"NATIONAL_CRITICAL\", \"SECTOR_CRITICAL\"] THEN\n      // Security Framework Compliance\n      framework_score = EVALUATE_SECURITY_FRAMEWORK(security_framework)\n      \n      // Incident Management Compliance\n      incident_score = VALIDATE_INCIDENT_MANAGEMENT(incident_management)\n      \n      // National Standards Alignment\n      alignment_score = ASSESS_NATIONAL_STANDARDS_ALIGNMENT(entity_data)\n      \n      // Cybersecurity Governance\n      governance_score = VALIDATE_CYBERSECURITY_GOVERNANCE(entity_data)\n      \n      // Strategic Alignment Assessment\n      strategic_alignment = CALCULATE_STRATEGIC_ALIGNMENT(framework_score, incident_score, alignment_score, governance_score)\n      \n      // Compliance Determination\n      IF framework_score >= 0.85 AND incident_score >= 0.8 AND alignment_score >= 0.9 AND governance_score >= 0.8 THEN\n        compliance_status = \"COMPLIANT\"\n        required_actions = []\n      ELSE\n        compliance_status = \"NEEDS_IMPROVEMENT\"\n        required_actions = GENERATE_UAE_CYBERSECURITY_ACTIONS(framework_score, incident_score, alignment_score, governance_score)\n      END IF\n    ELSE\n      compliance_status = \"NOT_APPLICABLE\"\n      required_actions = []\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    strategic_alignment = \"LOW\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-UAE_CYBERSECURITY_v1",
+    "knowledgeObject": {
+      "id": "KO-UAE_CYBERSECURITY_v1",
+      "name": "UAE National Cybersecurity Strategy - Cyber Security Regulation",
+      "jurisdiction": "United Arab Emirates",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "UAE Cybersecurity Council",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-007-v1",
+        "version": "1.0",
+        "code": "Initial UAE Cybersecurity Strategy compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-007",
+        "name": "UAE National Cybersecurity Strategy - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-007",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-008",
+    "name": "China Cybersecurity Law and MLPS - DSL Rule",
+    "description": "Domain Specific Language rule for China Cybersecurity Law and Multi-Level Protection Scheme (MLPS) compliance",
+    "code": "// China Cybersecurity Law and MLPS Compliance Rule\nRULE China_Cybersecurity_Compliance {\n  INPUT entity_data, security_classification, protection_measures\n  OUTPUT compliance_status, protection_level, required_actions\n  \n  // China Cybersecurity Requirements\n  IF entity_data.china_operations = true THEN\n    // Determine MLPS Classification Level\n    protection_level = CLASSIFY_MLPS_LEVEL(entity_data)\n    \n    IF protection_level IN [\"LEVEL_1\", \"LEVEL_2\", \"LEVEL_3\", \"LEVEL_4\", \"LEVEL_5\"] THEN\n      // Security Classification Compliance\n      classification_score = VALIDATE_SECURITY_CLASSIFICATION(security_classification)\n      \n      // Protection Measures Compliance\n      protection_score = EVALUATE_PROTECTION_MEASURES(protection_measures, protection_level)\n      \n      // Data Security Compliance\n      data_score = VALIDATE_DATA_SECURITY(entity_data)\n      \n      // Network Security Compliance\n      network_score = VALIDATE_NETWORK_SECURITY(entity_data)\n      \n      // Cross-Border Data Transfer Compliance\n      transfer_score = VALIDATE_CROSS_BORDER_TRANSFER(entity_data)\n      \n      // Overall Compliance Assessment\n      overall_score = (classification_score + protection_score + data_score + network_score + transfer_score) / 5\n      \n      // Compliance Determination\n      IF overall_score >= 0.8 THEN\n        compliance_status = \"COMPLIANT\"\n        required_actions = []\n      ELSE\n        compliance_status = \"NON_COMPLIANT\"\n        required_actions = GENERATE_CHINA_CYBERSECURITY_ACTIONS(classification_score, protection_score, data_score, network_score, transfer_score)\n      END IF\n    ELSE\n      compliance_status = \"CLASSIFICATION_REQUIRED\"\n      required_actions = [\"Complete MLPS classification assessment\"]\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    protection_level = \"NOT_APPLICABLE\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-CHINA_CYBERSECURITY_v1",
+    "knowledgeObject": {
+      "id": "KO-CHINA_CYBERSECURITY_v1",
+      "name": "China Cybersecurity Law and MLPS - Cyber Security Regulation",
+      "jurisdiction": "China",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "Cyberspace Administration of China",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-008-v1",
+        "version": "1.0",
+        "code": "Initial China Cybersecurity Law compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-008",
+        "name": "China Cybersecurity Law and MLPS - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-008",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-009",
+    "name": "Japan ISMS and APPI Guidelines - DSL Rule",
+    "description": "Domain Specific Language rule for Japan Information Security Management System and Act on Protection of Personal Information compliance",
+    "code": "// Japan ISMS and APPI Compliance Rule\nRULE Japan_Cybersecurity_Compliance {\n  INPUT entity_data, security_controls, privacy_measures\n  OUTPUT compliance_status, certification_status, required_actions\n  \n  // Japan Cybersecurity and Privacy Requirements\n  IF entity_data.japan_operations = true THEN\n    // ISMS Compliance (ISO/IEC 27001)\n    isms_score = EVALUATE_ISMS_CONTROLS(security_controls)\n    \n    // APPI Compliance (Personal Information Protection)\n    appi_score = EVALUATE_APPI_COMPLIANCE(privacy_measures)\n    \n    // Security Incident Response\n    incident_score = VALIDATE_INCIDENT_RESPONSE(entity_data)\n    \n    // Data Breach Notification\n    notification_score = VALIDATE_BREACH_NOTIFICATION(entity_data)\n    \n    // Third-Party Vendor Management\n    vendor_score = VALIDATE_VENDOR_MANAGEMENT(entity_data)\n    \n    // Certification Status Assessment\n    certification_status = ASSESS_CERTIFICATION_STATUS(isms_score, appi_score)\n    \n  // Overall Compliance Assessment\n    overall_score = (isms_score + appi_score + incident_score + notification_score + vendor_score) / 5\n    \n    // Compliance Determination\n    IF overall_score >= 0.85 AND certification_status IN [\"ISMS_CERTIFIED\", \"BOTH_CERTIFIED\"] THEN\n      compliance_status = \"COMPLIANT\"\n      required_actions = []\n    ELSE\n      compliance_status = \"PARTIALLY_COMPLIANT\"\n      required_actions = GENERATE_JAPAN_CYBERSECURITY_ACTIONS(isms_score, appi_score, incident_score, notification_score, vendor_score)\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    certification_status = \"NOT_CERTIFIED\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-JAPAN_CYBERSECURITY_v1",
+    "knowledgeObject": {
+      "id": "KO-JAPAN_CYBERSECURITY_v1",
+      "name": "Japan ISMS and APPI Guidelines - Cyber Security Regulation",
+      "jurisdiction": "Japan",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "Ministry of Economy, Trade and Industry",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-009-v1",
+        "version": "1.0",
+        "code": "Initial Japan Cybersecurity compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-009",
+        "name": "Japan ISMS and APPI Guidelines - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-009",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  },
+  {
+    "id": "dsl-cyber-010",
+    "name": "Canada PIPEDA and Cybersecurity Framework - DSL Rule",
+    "description": "Domain Specific Language rule for Canada Personal Information Protection and Electronic Documents Act and Cybersecurity Framework",
+    "code": "// Canada PIPEDA and Cybersecurity Framework Compliance Rule\nRULE Canada_Cybersecurity_Compliance {\n  INPUT entity_data, privacy_controls, security_measures\n  OUTPUT compliance_status, privacy_compliance, required_actions\n  \n  // Canada Cybersecurity and Privacy Requirements\n  IF entity_data.canada_operations = true THEN\n    // PIPEDA Compliance (Privacy)\n    pipeda_score = EVALUATE_PIPEDA_COMPLIANCE(privacy_controls)\n    \n    // Security Safeguards Compliance\n    safeguards_score = EVALUATE_SECURITY_SAFEGUARDS(security_measures)\n    \n    // Breach Notification Compliance\n    breach_score = VALIDATE_BREACH_NOTIFICATION(entity_data)\n    \n    // Consent Management Compliance\n    consent_score = VALIDATE_CONSENT_MANAGEMENT(privacy_controls)\n    \n    // Accountability Measures Compliance\n    accountability_score = VALIDATE_ACCOUNTABILITY(entity_data)\n    \n    // Privacy Compliance Assessment\n    privacy_compliance = ASSESS_PRIVACY_COMPLIANCE(pipeda_score, safeguards_score, breach_score, consent_score, accountability_score)\n    \n    // Overall Compliance Assessment\n    overall_score = (pipeda_score + safeguards_score + breach_score + consent_score + accountability_score) / 5\n    \n    // Compliance Determination\n    IF overall_score >= 0.8 AND privacy_compliance = \"COMPLIANT\" THEN\n      compliance_status = \"COMPLIANT\"\n      required_actions = []\n    ELSE\n      compliance_status = \"PARTIALLY_COMPLIANT\"\n      required_actions = GENERATE_CANADA_CYBERSECURITY_ACTIONS(pipeda_score, safeguards_score, breach_score, consent_score, accountability_score)\n    END IF\n  ELSE\n    compliance_status = \"NOT_APPLICABLE\"\n    privacy_compliance = \"NOT_ASSESSED\"\n    required_actions = []\n  END IF\n}",
+    "language": "DSL",
+    "version": "1.0",
+    "status": "ACTIVE",
+    "compiledAt": "2025-06-23T10:00:00Z",
+    "knowledgeObjectId": "KO-CANADA_CYBERSECURITY_v1",
+    "knowledgeObject": {
+      "id": "KO-CANADA_CYBERSECURITY_v1",
+      "name": "Canada PIPEDA and Cybersecurity Framework - Cyber Security Regulation",
+      "jurisdiction": "Canada",
+      "category": "Cyber Security",
+      "type": "Regulation",
+      "source": "Office of the Privacy Commissioner of Canada",
+      "version": "2025.1",
+      "status": "validated",
+      "createdAt": "2025-06-23",
+      "updatedAt": "2025-06-23T10:00:00Z"
+    },
+    "ruleVersions": [
+      {
+        "id": "dsl-cyber-010-v1",
+        "version": "1.0",
+        "code": "Initial Canada Cybersecurity compliance rule",
+        "status": "ACTIVE",
+        "isActive": true
+      }
+    ],
+    "decisionBundles": [
+      {
+        "id": "bundle-cyber-010",
+        "name": "Canada PIPEDA and Cybersecurity Framework - Compliance Bundle",
+        "status": "ACTIVE",
+        "confidence": 0.95,
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "cert-cyber-010",
+        "level": "T1",
+        "status": "VERIFIED",
+        "createdAt": "2025-06-23T10:00:00Z"
+      }
+    ],
+    "createdAt": "2025-06-23T10:00:00Z",
+    "updatedAt": "2025-06-23T10:00:00Z"
+  }
+]
