@@ -113,27 +113,27 @@ const ModuleCard: React.FC<ModuleCardProps> = ({
   onClick
 }) => {
   return (
-    <Card className="h-full hover:shadow-xl transition-all duration-300 border-0 shadow-lg group">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between">
-          <div className={`p-3 rounded-xl ${color} bg-opacity-10 group-hover:bg-opacity-20 transition-all`}>
-            <Icon className={`h-6 w-6 ${color}`} />
+    <Card className="h-full hover:shadow-2xl transition-all duration-300 border-0 shadow-xl group hover:scale-105">
+      <CardHeader className="pb-4">
+        <div className="flex items-start justify-between mb-3">
+          <div className={`p-4 rounded-2xl ${color} bg-opacity-10 group-hover:bg-opacity-20 transition-all`}>
+            <Icon className={`h-7 w-7 ${color}`} />
           </div>
-          <Badge className={`${badgeColor} text-white border-0 shadow-sm`}>
+          <Badge className={`${badgeColor} text-white border-0 shadow-sm text-sm px-3 py-1`}>
             {badge}
           </Badge>
         </div>
-        <CardTitle className="text-lg font-bold text-gray-900 group-hover:text-gray-700 transition-colors">
+        <CardTitle className="text-xl font-bold text-gray-900 group-hover:text-gray-700 transition-colors leading-tight">
           {title}
         </CardTitle>
-        <CardDescription className="text-sm text-gray-600 leading-relaxed">
+        <CardDescription className="text-base text-gray-600 leading-relaxed">
           {description}
         </CardDescription>
       </CardHeader>
-      <CardContent className="pt-0">
+      <CardContent className="pt-2">
         <Button 
           onClick={onClick}
-          className={`w-full ${buttonColor} text-white border-0 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 font-semibold`}
+          className={`w-full py-3 ${buttonColor} text-white border-0 shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 font-bold text-base`}
         >
           {buttonText}
         </Button>
@@ -367,7 +367,7 @@ export function ElegantModuleCards({ onModuleClick }: { onModuleClick: (module: 
   ]
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
       {modules.map((module) => (
         <ModuleCard
           key={module.id}

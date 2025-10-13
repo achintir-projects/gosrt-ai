@@ -176,28 +176,31 @@ export function ColoredNavigationTabs({ activeTab, onTabChange }: {
   ]
 
   return (
-    <div className="flex flex-wrap gap-2 justify-center p-4 bg-white/90 backdrop-blur-sm rounded-xl border shadow-lg">
-      {tabs.map((tab) => {
-        const Icon = tab.icon
-        return (
-          <div
-            key={tab.value}
-            className={cn(
-              "whitespace-nowrap px-4 py-2 rounded-lg font-semibold transition-all duration-200 cursor-pointer",
-              "border-2 border-transparent hover:border-white/20",
-              "shadow-md hover:shadow-lg transform hover:-translate-y-0.5",
-              "flex items-center gap-2",
-              activeTab === tab.value 
-                ? (activeModuleColors[tab.value] || "bg-gray-700 text-white")
-                : (moduleColors[tab.value] || "bg-gray-600 hover:bg-gray-700 text-white")
-            )}
-            onClick={() => onTabChange(tab.value)}
-          >
-            <Icon className="w-4 h-4" />
-            {tab.label}
-          </div>
-        )
-      })}
+    <div className="w-full">
+      <div className="flex flex-wrap gap-3 justify-center p-6 bg-white/95 backdrop-blur-sm rounded-2xl border-2 border-white/20 shadow-2xl">
+        {tabs.map((tab) => {
+          const Icon = tab.icon
+          return (
+            <div
+              key={tab.value}
+              className={cn(
+                "whitespace-nowrap px-5 py-3 rounded-xl font-bold transition-all duration-300 cursor-pointer",
+                "border-2 border-transparent hover:border-white/30",
+                "shadow-lg hover:shadow-xl transform hover:-translate-y-1 hover:scale-105",
+                "flex items-center gap-3 min-w-max",
+                "text-base",
+                activeTab === tab.value 
+                  ? (activeModuleColors[tab.value] || "bg-gray-700 text-white")
+                  : (moduleColors[tab.value] || "bg-gray-600 hover:bg-gray-700 text-white")
+              )}
+              onClick={() => onTabChange(tab.value)}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="font-semibold">{tab.label}</span>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

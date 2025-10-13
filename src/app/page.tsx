@@ -95,147 +95,145 @@ export default function Home() {
 
   return (
     <div className="min-h-screen elegant-gradient">
-      <div className="container mx-auto p-6 space-y-8">
+      <div className="container mx-auto px-6 py-8 space-y-10 max-w-7xl">
         {/* Header */}
-        <div className="flex flex-col space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold tracking-tight">GOSRT</h1>
-              <p className="text-xl text-muted-foreground">Global OS for Regulatory Technology</p>
+        <div className="flex flex-col space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="flex-1">
+              <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">GOSRT</h1>
+              <p className="text-2xl lg:text-3xl text-muted-foreground mt-2">Global OS for Regulatory Technology</p>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 lg:gap-6">
               <Button 
-                className="px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+                className="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 text-lg"
                 onClick={() => router.push('/demo')}
               >
-                <Zap className="w-4 h-4 mr-2" />
+                <Zap className="w-5 h-5 mr-2" />
                 View AI Demo
               </Button>
               <Button 
                 variant="outline"
-                className="px-6 py-3 border-2 border-blue-200 text-blue-700 hover:bg-blue-50 font-semibold shadow-md hover:shadow-lg transition-all"
+                className="px-8 py-4 border-2 border-blue-200 text-blue-700 hover:bg-blue-50 font-bold shadow-lg hover:shadow-xl transition-all text-lg"
                 onClick={() => router.push('/country-pitches')}
               >
-                <Presentation className="w-4 h-4 mr-2" />
+                <Presentation className="w-5 h-5 mr-2" />
                 Country Pitches
               </Button>
-              <div className="flex items-center space-x-2">
-                <Badge variant="outline" className="px-3 py-1 glass-effect">
+              <div className="flex items-center gap-3">
+                <Badge variant="outline" className="px-4 py-2 glass-effect text-sm">
                   <Lock className="w-3 h-3 mr-1" />
                   Enterprise
                 </Badge>
-                <Badge variant="secondary" className="px-3 py-1 professional-accent">
+                <Badge variant="secondary" className="px-4 py-2 professional-accent text-sm">
                   <TrendingUp className="w-3 h-3 mr-1" />
                   Live
                 </Badge>
               </div>
             </div>
           </div>
-          <Separator />
-          <p className="text-lg text-muted-foreground max-w-3xl">
+          <Separator className="my-4" />
+          <p className="text-xl text-muted-foreground max-w-4xl leading-relaxed">
             Turn every automated decision in regulated industries into signed, explainable, auditable software artifacts—grounded in live regulations across 71 countries and 9 categories with 8,324+ DSL rules and 57,390+ decision bundles.
           </p>
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
           {stats.map((stat, index) => (
-            <Card key={index} className="card-elevated hover:shadow-lg transition-all">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
-                <stat.icon className={`h-4 w-4 ${stat.color}`} />
+            <Card key={index} className="card-elevated hover:shadow-xl transition-all border-0 shadow-lg">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+                <CardTitle className="text-sm font-semibold text-gray-700">{stat.title}</CardTitle>
+                <stat.icon className={`h-5 w-5 ${stat.color}`} />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{stat.value}</div>
+                <div className="text-3xl font-bold text-gray-900">{stat.value}</div>
               </CardContent>
             </Card>
           ))}
         </div>
 
         {/* Main Content Tabs */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <div className="w-full">
             <ColoredNavigationTabs activeTab={activeTab} onTabChange={setActiveTab} />
           </div>
 
-          <TabsContent value="overview" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <TabsContent value="overview" className="space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* System Health */}
-              <Card className="card-elevated">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <BarChart3 className="h-5 w-5" />
+              <Card className="card-elevated border-0 shadow-lg">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-3 text-xl font-bold">
+                    <BarChart3 className="h-6 w-6 text-blue-600" />
                     System Health
                   </CardTitle>
-                  <CardDescription>Real-time system metrics and performance</CardDescription>
+                  <CardDescription className="text-base">Real-time system metrics and performance</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span>Rule Freshness</span>
-                      <span className="text-green-600">98.2%</span>
+                <CardContent className="space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium text-gray-700">Rule Freshness</span>
+                      <span className="text-green-600 font-bold">98.2%</span>
                     </div>
-                    <Progress value={98.2} className="h-2" />
+                    <Progress value={98.2} className="h-3" />
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span>Explainability Coverage</span>
-                      <span className="text-green-600">100%</span>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium text-gray-700">Explainability Coverage</span>
+                      <span className="text-green-600 font-bold">100%</span>
                     </div>
-                    <Progress value={100} className="h-2" />
+                    <Progress value={100} className="h-3" />
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span>Replay SLA</span>
-                      <span className="text-green-600">99.99%</span>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium text-gray-700">Replay SLA</span>
+                      <span className="text-green-600 font-bold">99.99%</span>
                     </div>
-                    <Progress value={99.99} className="h-2" />
+                    <Progress value={99.99} className="h-3" />
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span>Sync Health</span>
-                      <span className="text-yellow-600">97.8%</span>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium text-gray-700">Sync Health</span>
+                      <span className="text-yellow-600 font-bold">97.8%</span>
                     </div>
-                    <Progress value={97.8} className="h-2" />
+                    <Progress value={97.8} className="h-3" />
                   </div>
                 </CardContent>
               </Card>
 
               {/* Recent Activity */}
-              <Card className="card-elevated">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5" />
+              <Card className="card-elevated border-0 shadow-lg">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-3 text-xl font-bold">
+                    <TrendingUp className="h-6 w-6 text-green-600" />
                     Recent Activity
                   </CardTitle>
-                  <CardDescription>Latest system events and updates</CardDescription>
+                  <CardDescription className="text-base">Latest system events and updates</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {recentActivity.map((activity, index) => (
-                      <div key={index} className="flex items-center justify-between p-2 rounded-lg border subtle-border">
-                        <div className="flex items-center space-x-2">
-                          <div className={`w-2 h-2 rounded-full ${
-                            activity.status === 'success' ? 'bg-green-500' : 'bg-red-500'
-                          }`} />
-                          <div>
-                            <p className="text-sm font-medium">{activity.action}</p>
-                            <p className="text-xs text-muted-foreground">{activity.entity}</p>
-                          </div>
+                <CardContent className="space-y-4">
+                  {recentActivity.map((activity, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 rounded-xl border subtle-border">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-3 h-3 rounded-full ${
+                          activity.status === 'success' ? 'bg-green-500' : 'bg-red-500'
+                        }`} />
+                        <div>
+                          <p className="text-sm font-semibold text-gray-900">{activity.action}</p>
+                          <p className="text-xs text-muted-foreground">{activity.entity}</p>
                         </div>
-                        <span className="text-xs text-muted-foreground">{activity.time}</span>
                       </div>
-                    ))}
-                  </div>
+                      <span className="text-xs text-muted-foreground font-medium">{activity.time}</span>
+                    </div>
+                  ))}
                 </CardContent>
               </Card>
             </div>
 
             {/* Elegant Module Cards */}
-            <div className="space-y-6">
+            <div className="space-y-8">
               <div className="text-center">
-                <h2 className="text-2xl font-bold text-gray-900">20 Core Modules</h2>
-                <p className="text-gray-600 mt-2">Comprehensive regulatory technology platform with elegant, professional modules</p>
+                <h2 className="text-3xl font-bold text-gray-900">20 Core Modules</h2>
+                <p className="text-lg text-gray-600 mt-3 max-w-3xl mx-auto">Comprehensive regulatory technology platform with elegant, professional modules</p>
               </div>
               <ElegantModuleCards onModuleClick={handleModuleClick} />
             </div>
