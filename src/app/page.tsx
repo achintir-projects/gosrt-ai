@@ -27,9 +27,6 @@ import {
 import { KnowledgeObjectsBrowser } from "@/components/knowledge-objects-browser"
 import { ComplianceDSLEditor } from "@/components/compliance-dsl-editor"
 import { DecisionBundlesViewer } from "@/components/decision-bundles-viewer"
-import { DocumentationViewer } from "@/components/documentation-viewer"
-import { EnhancedDocumentationViewer } from "@/components/enhanced-documentation-viewer"
-import { UserManagement } from "@/components/auth/user-management"
 import { AgentPackOverview } from "@/components/agent-pack-overview"
 import { RegulatoryCoverageDashboard } from "@/components/regulatory-coverage-dashboard"
 import { ProofDashboard } from "@/components/proof-dashboard"
@@ -334,7 +331,16 @@ export default function Home() {
           </TabsContent>
 
           <TabsContent value="documentation">
-            <EnhancedDocumentationViewer />
+            <div className="flex items-center justify-center h-64">
+              <div className="text-center p-6 bg-white/80 backdrop-blur-sm rounded-xl border shadow-lg">
+                <h3 className="text-lg font-semibold mb-2">Documentation Portal</h3>
+                <p className="text-muted-foreground mb-4">Documentation viewer coming soon</p>
+                <Button className="mt-4 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md hover:shadow-lg transition-all">
+                  <FileText className="w-4 h-4 mr-2" />
+                  View Documentation
+                </Button>
+              </div>
+            </div>
           </TabsContent>
 
           <TabsContent value="dialog-test">

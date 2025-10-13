@@ -27,12 +27,16 @@ interface CertificationRequest {
   documentation: string
   securityReport: string
   performanceReport: string
+  submittedAt: string
+  status: 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED'
 }
 
 interface SubmissionResponse {
   success: boolean
   submissionId?: string
   connector?: any
+  connectors?: any[]
+  certification?: CertificationRequest | null
   error?: string
   message?: string
 }
@@ -236,7 +240,9 @@ async function startCertificationProcess(connectorId: string, submissionId: stri
         testResults,
         documentation: 'Automated documentation review passed',
         securityReport: JSON.stringify(securityReport),
-        performanceReport: JSON.stringify(performanceReport)
+        performanceReport: JSON.stringify(performanceReport),
+        submittedAt: new Date().toISOString(),
+        status: 'PENDING_REVIEW'
       }
 
       // Add to certification queue
